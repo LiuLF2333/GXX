@@ -1,0 +1,149 @@
+================================================================================
+JCL 2.7 Testing Build 5676
+==========Delphi 2007===========================================================
+Installed personalities :
+32 bit Delphi
+================================================================================
+Multiple profile installation
+Single profile installation
+================================================================================
+Saving conditional defines...
+Loaded template for include file D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include\jcl.template.inc
+Saved include file D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include\jcld11.inc
+Building source\common library units for Delphi 2007...
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" bzip2 Jcl8087 JclAbstractContainers JclAlgorithms JclAnsiStrings JclArrayLists JclArraySets JclBase JclBinaryTrees JclCharsets JclCompilerUtils JclComplex JclCompression JclContainerIntf JclCounter JclDateTime JclDevToolsResources JclExprEval JclFileUtils JclHashMaps JclHashSets JclIDEUtils JclIniFiles JclLinkedLists JclLogic JclMath JclMIDI JclMime JclNotify JclPCRE JclPreProcessorAlgorithmsTemplates JclPreProcessorArrayListsTemplates JclPreProcessorArraySetsTemplates JclPreProcessorBinaryTreesTemplates JclPreProcessorContainer1DTemplates JclPreProcessorContainer2DTemplates JclPreProcessorContainerIntfTemplates JclPreProcessorContainerKnownMaps JclPreProcessorContainerKnownTypes JclPreProcessorContainerTemplates JclPreProcessorContainerTypes JclPreProcessorExcDlgTemplates JclPreProcessorHashMapsTemplates JclPreProcessorHashSetsTemplates JclPreProcessorLexer JclPreProcessorLinkedListsTemplates JclPreProcessorParser JclPreProcessorQueuesTemplates JclPreProcessorSortedMapsTemplates JclPreProcessorStacksTemplates JclPreProcessorTemplates JclPreProcessorTreesTemplates JclPreProcessorVectorsTemplates JclQueues JclResources JclRTTI JclSchedule JclSimpleXml JclSortedMaps JclStacks JclStatistics JclStreams JclStrHashMap JclStringConversions JclStringLists JclStrings JclSynch JclSysInfo JclSysUtils JclTrees JclUnicode JclUnitConv JclUnitVersioning JclUnitVersioningProviders JclUsesUtils JclValidation JclVectors JclWideStrings pcre zlibh --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -M -$X+ -$G+ -$H+ -$P+ -$U- -$T- -$V+ -$J+ -$Z1 -$L+ -$Y+ -$J+ -$C- -$D- -$I- -$O+ -$Q- -$R- -$W- -N0"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -I"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include" -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl" -R"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl"
+Command line tools are not supported in the trial version.
+Building source\windows library units for Delphi 2007...
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" Hardlinks JclAppInst JclCIL JclCLR JclCOM JclConsole JclCppException JclDebug JclDebugSerialization JclDebugXMLDeserializer JclDebugXMLSerializer JclDotNet JclHelpUtils JclHookExcept JclLANMan JclLocales JclMapi JclMetadata JclMiscel JclMsBuild JclMsdosSys JclMultimedia JclNTFS JclPeImage JclRegistry JclSecurity JclShell JclStructStorage JclSvcCtrl JclTask JclTD32 JclTimeZones JclWin32 JclWin32Ex JclWinMIDI mscoree_TLB mscorlib_TLB MSHelpServices_TLB MSTask sevenzip Snmp --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -M -$X+ -$G+ -$H+ -$P+ -$U- -$T- -$V+ -$J+ -$Z1 -$L+ -$Y+ -$J+ -$C- -$D- -$I- -$O+ -$Q- -$R- -$W- -N0"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -I"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include" -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl" -R"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl"
+Command line tools are not supported in the trial version.
+Building source\vcl library units for Delphi 2007...
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" JclFont JclGraphics JclGraphUtils JclOpenDialogFavorites JclOpenDialogHooks JclPrint JclVclResources JclVersionControl JclVersionCtrlCVSImpl JclVersionCtrlGITImpl JclVersionCtrlSVNImpl --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -M -$X+ -$G+ -$H+ -$P+ -$U- -$T- -$V+ -$J+ -$Z1 -$L+ -$Y+ -$J+ -$C- -$D- -$I- -$O+ -$Q- -$R- -$W- -N0"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -I"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include" -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl" -R"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl"
+Command line tools are not supported in the trial version.
+Building source\common library debug units for Delphi 2007...
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" bzip2 Jcl8087 JclAbstractContainers JclAlgorithms JclAnsiStrings JclArrayLists JclArraySets JclBase JclBinaryTrees JclCharsets JclCompilerUtils JclComplex JclCompression JclContainerIntf JclCounter JclDateTime JclDevToolsResources JclExprEval JclFileUtils JclHashMaps JclHashSets JclIDEUtils JclIniFiles JclLinkedLists JclLogic JclMath JclMIDI JclMime JclNotify JclPCRE JclPreProcessorAlgorithmsTemplates JclPreProcessorArrayListsTemplates JclPreProcessorArraySetsTemplates JclPreProcessorBinaryTreesTemplates JclPreProcessorContainer1DTemplates JclPreProcessorContainer2DTemplates JclPreProcessorContainerIntfTemplates JclPreProcessorContainerKnownMaps JclPreProcessorContainerKnownTypes JclPreProcessorContainerTemplates JclPreProcessorContainerTypes JclPreProcessorExcDlgTemplates JclPreProcessorHashMapsTemplates JclPreProcessorHashSetsTemplates JclPreProcessorLexer JclPreProcessorLinkedListsTemplates JclPreProcessorParser JclPreProcessorQueuesTemplates JclPreProcessorSortedMapsTemplates JclPreProcessorStacksTemplates JclPreProcessorTemplates JclPreProcessorTreesTemplates JclPreProcessorVectorsTemplates JclQueues JclResources JclRTTI JclSchedule JclSimpleXml JclSortedMaps JclStacks JclStatistics JclStreams JclStrHashMap JclStringConversions JclStringLists JclStrings JclSynch JclSysInfo JclSysUtils JclTrees JclUnicode JclUnitConv JclUnitVersioning JclUnitVersioningProviders JclUsesUtils JclValidation JclVectors JclWideStrings pcre zlibh --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib\debug" -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -M -$X+ -$G+ -$H+ -$P+ -$U- -$T- -$V+ -$J+ -$Z1 -$L+ -$Y+ -$J+ -$C+ -$D+ -$I+ -$O- -$Q+ -$R+ -$W+ -N0"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\debug" -I"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include" -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl" -R"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl"
+Command line tools are not supported in the trial version.
+Building source\windows library debug units for Delphi 2007...
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" Hardlinks JclAppInst JclCIL JclCLR JclCOM JclConsole JclCppException JclDebug JclDebugSerialization JclDebugXMLDeserializer JclDebugXMLSerializer JclDotNet JclHelpUtils JclHookExcept JclLANMan JclLocales JclMapi JclMetadata JclMiscel JclMsBuild JclMsdosSys JclMultimedia JclNTFS JclPeImage JclRegistry JclSecurity JclShell JclStructStorage JclSvcCtrl JclTask JclTD32 JclTimeZones JclWin32 JclWin32Ex JclWinMIDI mscoree_TLB mscorlib_TLB MSHelpServices_TLB MSTask sevenzip Snmp --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib\debug" -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -M -$X+ -$G+ -$H+ -$P+ -$U- -$T- -$V+ -$J+ -$Z1 -$L+ -$Y+ -$J+ -$C+ -$D+ -$I+ -$O- -$Q+ -$R+ -$W+ -N0"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\debug" -I"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include" -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl" -R"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl"
+Command line tools are not supported in the trial version.
+Building source\vcl library debug units for Delphi 2007...
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" JclFont JclGraphics JclGraphUtils JclOpenDialogFavorites JclOpenDialogHooks JclPrint JclVclResources JclVersionControl JclVersionCtrlCVSImpl JclVersionCtrlGITImpl JclVersionCtrlSVNImpl --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib\debug" -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -M -$X+ -$G+ -$H+ -$P+ -$U- -$T- -$V+ -$J+ -$Z1 -$L+ -$Y+ -$J+ -$C+ -$D+ -$I+ -$O- -$Q+ -$R+ -$W+ -N0"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\debug" -I"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include" -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl" -R"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl"
+Command line tools are not supported in the trial version.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\Jcl.dpk...
+Cleaning package cache for Jcl110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\Jcl.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\Jcl.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclContainers.dpk...
+Cleaning package cache for JclContainers110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclContainers.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclContainers.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;Jcl" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclDeveloperTools.dpk...
+Cleaning package cache for JclDeveloperTools110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclDeveloperTools.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclDeveloperTools.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;Jcl;JclContainers" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclVcl.dpk...
+Cleaning package cache for JclVcl110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclVcl.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclVcl.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;vcl;vcljpg;vclimg;Jcl" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclBaseExpert.dpk...
+Cleaning package cache for JclBaseExpert110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclBaseExpert.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclBaseExpert.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;vcl;vclx;designide;Jcl;JclDeveloperTools" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclDebugExpert.dpk...
+Cleaning package cache for JclDebugExpert110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclDebugExpert.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclDebugExpert.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;vcl;designide;Jcl;JclBaseExpert;JclDeveloperTools" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclProjectAnalysisExpert.dpk...
+Cleaning package cache for JclProjectAnalysisExpert110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclProjectAnalysisExpert.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclProjectAnalysisExpert.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;vcl;designide;Jcl;JclBaseExpert" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclFavoriteFoldersExpert.dpk...
+Cleaning package cache for JclFavoriteFoldersExpert110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclFavoriteFoldersExpert.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclFavoriteFoldersExpert.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;vcl;designide;Jcl;JclVcl;JclBaseExpert" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclRepositoryExpert.dpk...
+Cleaning package cache for JclRepositoryExpert110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclRepositoryExpert.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclRepositoryExpert.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;vcl;designide;Jcl;JclContainers;JclBaseExpert;JclDeveloperTools" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclSIMDViewExpert.dpk...
+Cleaning package cache for JclSIMDViewExpert110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclSIMDViewExpert.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclSIMDViewExpert.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;vcl;designide;Jcl;JclBaseExpert" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Building D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclStackTraceViewerExpert.dpk...
+Cleaning package cache for JclStackTraceViewerExpert110.bpl
+Cleaning ok
+Compiling package D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclStackTraceViewerExpert.dpk
+"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\bin\dcc32.exe" "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\packages\d11\JclStackTraceViewerExpert.dpk" --no-config -U"C:\Program Files (x86)\CodeGear\RAD Studio\5.0\lib" -N"..\..\lib\d11" -I"..\..\lib\d11;..\..\source\include" -R"..\..\lib\d11;..\..\source\include" -DBCB;WIN32;CONDITIONALEXPRESSIONS;VER180;VER185;RELEASE -U"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\;C:\Users\Public\Documents\RAD Studio\5.0\Dcp;..\..\lib\d11;..\..\source\include" -LU"rtl;vcl;designide;Jcl;JclBaseExpert" -LN"D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11" -LE"C:\Users\Public\Documents\RAD Studio\5.0\Bpl"
+Command line tools are not supported in the trial version.
+Compilation success
+...done.
+Added "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include" to library search path.
+Added "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows;D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\source\vcl" to library browsing path.
+Added "D:\Gxx\Component\JVCL349CompleteJCL27-Build5676\jcl\lib\d11\debug" to Debug DCU Path.
+Cleaning package cache for JclBaseExpert110.bpl
+Cleaning ok
+Registering package C:\Users\Public\Documents\RAD Studio\5.0\Bpl\JclBaseExpert110.bpl
+Registration ok
+Cleaning package cache for JclDebugExpert110.bpl
+Cleaning ok
+Registering package C:\Users\Public\Documents\RAD Studio\5.0\Bpl\JclDebugExpert110.bpl
+Registration ok
+Cleaning package cache for JclProjectAnalysisExpert110.bpl
+Cleaning ok
+Registering package C:\Users\Public\Documents\RAD Studio\5.0\Bpl\JclProjectAnalysisExpert110.bpl
+Registration ok
+Cleaning package cache for JclFavoriteFoldersExpert110.bpl
+Cleaning ok
+Registering package C:\Users\Public\Documents\RAD Studio\5.0\Bpl\JclFavoriteFoldersExpert110.bpl
+Registration ok
+Cleaning package cache for JclRepositoryExpert110.bpl
+Cleaning ok
+Registering package C:\Users\Public\Documents\RAD Studio\5.0\Bpl\JclRepositoryExpert110.bpl
+Registration ok
+Cleaning package cache for JclSIMDViewExpert110.bpl
+Cleaning ok
+Registering package C:\Users\Public\Documents\RAD Studio\5.0\Bpl\JclSIMDViewExpert110.bpl
+Registration ok
+Cleaning package cache for JclStackTraceViewerExpert110.bpl
+Cleaning ok
+Registering package C:\Users\Public\Documents\RAD Studio\5.0\Bpl\JclStackTraceViewerExpert110.bpl
+Registration ok

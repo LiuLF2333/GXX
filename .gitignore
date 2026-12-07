@@ -1,0 +1,14 @@
+# Delphi compiler outputs
+*.dcu
+*.obj
+
+# Delphi IDE user-specific state
+*.local
+*.dsk
+*.identcache
+*.stat
+
+# Windows Explorer metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
