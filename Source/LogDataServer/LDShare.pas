@@ -157,12 +157,12 @@ const
 procedure SendGameCenterMsg(wIdent: Word; sSendMsg: string);
 function IntToString(nInt: Integer): string;
 
-procedure SendControlMsg(Socket: TCustomWinSocket; dwCmd: LongWord; Buf: PChar; BufLen: Integer);
+procedure SendControlMsg(Socket: TCustomWinSocket; dwCmd: LongWord; Buf: PAnsiChar; BufLen: Integer);
 function tick_diff(tick_start, tick_end: Cardinal): Cardinal;
 
 implementation
 
-uses Grobal2, HUtil32;
+uses Grobal2, HUtil32, Common;
 
 { TSafeHashStringList }
 
@@ -221,21 +221,17 @@ end;
 
 procedure SendGameCenterMsg(wIdent: Word; sSendMsg: string);
 var
-  SendData: TCopyDataStruct;
   nParam: Integer;
 begin
   nParam := MakeLong(Word(tLogServer), wIdent);
-  SendData.cbData := Length(sSendMsg) + 1;
-  GetMem(SendData.lpData, SendData.cbData);
-  StrCopy(SendData.lpData, PChar(sSendMsg));
-  SendMessage(g_dwGameCenterHandle, WM_COPYDATA, nParam, Cardinal(@SendData));
-  FreeMem(SendData.lpData);
+  SendCopyDataTextMessage(NativeUInt(g_dwGameCenterHandle),
+    NativeUInt(nParam), sSendMsg);
 end;
 
-procedure SendControlMsg(Socket: TCustomWinSocket; dwCmd: LongWord; Buf: PChar; BufLen: Integer);
+procedure SendControlMsg(Socket: TCustomWinSocket; dwCmd: LongWord; Buf: PAnsiChar; BufLen: Integer);
 var
   Msg: TControlMsgHeader;
-  S: string;
+  S: AnsiString;
 begin
   if (Buf = nil) or (BufLen = 0) then
   begin
@@ -253,7 +249,7 @@ begin
     SetLength(S, SizeOf(Msg) + BufLen);
     Move(Msg, S[1], SizeOf(Msg));
     Move(Buf^, S[1 + SizeOf(Msg)], BufLen);
-    Socket.SendText(S);
+    Socket.SendBuf(S[1], Length(S));
   end;
 end;
 

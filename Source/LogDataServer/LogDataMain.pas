@@ -932,15 +932,17 @@ end;
 
 procedure TFrmLogData.MyMessage(var MsgData: TWmCopyData);
 var
-  sData: string;
+  sData: AnsiString;
   //ProgramType: TProgamType;
   wIdent: Word;
 begin
   wIdent := HiWord(MsgData.From);
   //  ProgramType:=TProgamType(LoWord(MsgData.From));
-  sData := StrPas(MsgData.CopyDataStruct^.lpData);
+  if not TryReadCopyDataAnsiMessage(MsgData.CopyDataStruct, sData) then
+    Exit;
   case wIdent of //
     GS_QUIT: begin
+        if sData <> '' then Exit;
         m_boRemoteClose := True;
         CloseTimer.Enabled := True;
         Close();

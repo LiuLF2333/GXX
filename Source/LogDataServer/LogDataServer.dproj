@@ -3,35 +3,37 @@
     <ProjectGuid>{e80957a6-0a15-4f58-95bc-deecd8e88e87}</ProjectGuid>
     <MainSource>LogDataServer.dpr</MainSource>
     <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Platform Condition=" '$(Platform)' == '' ">Win32</Platform>
     <DCC_DCCCompiler>DCC32</DCC_DCCCompiler>
+    <DCC_Namespace>Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;System;System.Win;Xml;Data;Datasnap;Web;Soap;Winapi;Data.Win;$(DCC_Namespace)</DCC_Namespace>
     <DCC_DependencyCheckOutputName>..\..\Release\LogServer\LogDataServer.exe</DCC_DependencyCheckOutputName>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|Win32' ">
     <Version>7.0</Version>
-    <DCC_DebugInformation>False</DCC_DebugInformation>
+    <DCC_DebugInformation>0</DCC_DebugInformation>
     <DCC_LocalDebugSymbols>False</DCC_LocalDebugSymbols>
     <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
     <DCC_ExeOutput>..\..\Release\LogServer</DCC_ExeOutput>
     <DCC_DcuOutput>..\..\Build\LogDataServer</DCC_DcuOutput>
     <DCC_ObjOutput>..\..\Build\LogDataServer</DCC_ObjOutput>
     <DCC_HppOutput>..\..\Build\LogDataServer</DCC_HppOutput>
-    <DCC_UnitSearchPath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_UnitSearchPath>
-    <DCC_ResourcePath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ResourcePath>
-    <DCC_ObjPath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ObjPath>
-    <DCC_IncludePath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_IncludePath>
+    <DCC_UnitSearchPath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\Raize Components 6.2.3\Source</DCC_UnitSearchPath>
+    <DCC_ResourcePath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\Raize Components 6.2.3\Source</DCC_ResourcePath>
+    <DCC_ObjPath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\Raize Components 6.2.3\Source</DCC_ObjPath>
+    <DCC_IncludePath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\Raize Components 6.2.3\Source</DCC_IncludePath>
     <DCC_Define>RELEASE</DCC_Define>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|Win32' ">
     <Version>7.0</Version>
-    <DCC_ExeOutput>..\..\Release\LogServer</DCC_ExeOutput>
-    <DCC_DcuOutput>..\..\Build\LogDataServer</DCC_DcuOutput>
-    <DCC_ObjOutput>..\..\Build\LogDataServer</DCC_ObjOutput>
-    <DCC_HppOutput>..\..\Build\LogDataServer</DCC_HppOutput>
-    <DCC_UnitSearchPath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_UnitSearchPath>
-    <DCC_ResourcePath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ResourcePath>
-    <DCC_ObjPath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ObjPath>
-    <DCC_IncludePath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_IncludePath>
+    <DCC_ExeOutput>..\..\Build\LogDataServer\Debug\EXE</DCC_ExeOutput>
+    <DCC_DependencyCheckOutputName>..\..\Build\LogDataServer\Debug\EXE\LogDataServer.exe</DCC_DependencyCheckOutputName>
+    <DCC_DcuOutput>..\..\Build\LogDataServer\Debug\DCU</DCC_DcuOutput>
+    <DCC_ObjOutput>..\..\Build\LogDataServer\Debug\OBJ</DCC_ObjOutput>
+    <DCC_HppOutput>..\..\Build\LogDataServer\Debug\HPP</DCC_HppOutput>
+    <DCC_UnitSearchPath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\Raize Components 6.2.3\Source</DCC_UnitSearchPath>
+    <DCC_ResourcePath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\Raize Components 6.2.3\Source</DCC_ResourcePath>
+    <DCC_ObjPath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\Raize Components 6.2.3\Source</DCC_ObjPath>
+    <DCC_IncludePath>..\common\;..\..\Component\JSocket;..\..\Component\Mir2Ctrls\source;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\Raize Components 6.2.3\Source</DCC_IncludePath>
     <DCC_Define>DEBUG</DCC_Define>
   </PropertyGroup>
   <ProjectExtensions>
@@ -40,7 +42,7 @@
     <BorlandProject>
 <BorlandProject><Delphi.Personality><Parameters><Parameters Name="UseLauncher">False</Parameters><Parameters Name="LoadAllSymbols">True</Parameters><Parameters Name="LoadUnspecifiedSymbols">False</Parameters></Parameters><VersionInfo><VersionInfo Name="IncludeVerInfo">True</VersionInfo><VersionInfo Name="AutoIncBuild">False</VersionInfo><VersionInfo Name="MajorVer">1</VersionInfo><VersionInfo Name="MinorVer">0</VersionInfo><VersionInfo Name="Release">0</VersionInfo><VersionInfo Name="Build">0</VersionInfo><VersionInfo Name="Debug">False</VersionInfo><VersionInfo Name="PreRelease">False</VersionInfo><VersionInfo Name="Special">False</VersionInfo><VersionInfo Name="Private">False</VersionInfo><VersionInfo Name="DLL">False</VersionInfo><VersionInfo Name="Locale">2052</VersionInfo><VersionInfo Name="CodePage">936</VersionInfo></VersionInfo><VersionInfoKeys><VersionInfoKeys Name="CompanyName">Bmm2</VersionInfoKeys><VersionInfoKeys Name="FileDescription">日志服务器</VersionInfoKeys><VersionInfoKeys Name="FileVersion">1.0.0.0</VersionInfoKeys><VersionInfoKeys Name="InternalName"></VersionInfoKeys><VersionInfoKeys Name="LegalCopyright"></VersionInfoKeys><VersionInfoKeys Name="LegalTrademarks"></VersionInfoKeys><VersionInfoKeys Name="OriginalFilename"></VersionInfoKeys><VersionInfoKeys Name="ProductName">日志服务器</VersionInfoKeys><VersionInfoKeys Name="ProductVersion">1.0.0.0</VersionInfoKeys><VersionInfoKeys Name="Comments"></VersionInfoKeys></VersionInfoKeys><Source><Source Name="MainSource">LogDataServer.dpr</Source></Source></Delphi.Personality></BorlandProject></BorlandProject>
   </ProjectExtensions>
-  <Import Project="$(MSBuildBinPath)\Borland.Delphi.Targets" />
+  <Import Project="$(BDS)\bin\CodeGear.Delphi.Targets" />
   <ItemGroup>
     <DelphiCompile Include="LogDataServer.dpr">
       <MainSource>MainSource</MainSource>
