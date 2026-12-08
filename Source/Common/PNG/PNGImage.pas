@@ -509,7 +509,7 @@ type
   end;
 
   {Chunk name object}
-  TChunkName = array[0..3] of Char;
+  TChunkName = array[0..3] of AnsiChar;
 
   {Global chunk object}
   TChunk = class
@@ -705,14 +705,14 @@ type
     {Variable to invert the Row_Buffer used}
     RowUsed: Boolean;
     {Ending position for the current IDAT chunk}
-    EndPos: Integer;
+    EndPos: Int64;
     {Filter the current line}
     procedure FilterRow;
     {Filter to encode and returns the best filter}
     function FilterToEncode: Byte;
     {Reads ZLIB compressed data}
     function IDATZlibRead(var ZLIBStream: TZStreamRec2; Buffer: Pointer;
-      Count: Integer; var EndPos: Integer; var crcfile: Cardinal): Integer;
+      Count: Integer; var EndPos: Int64; var crcfile: Cardinal): Integer;
     {Compress and writes IDAT data}
     procedure IDATZlibWrite(var ZLIBStream: TZStreamRec2; Buffer: Pointer;
       const Length: Cardinal);
@@ -737,69 +737,69 @@ type
   protected
     {Memory copy methods to decode}
     procedure CopyNonInterlacedRGB8(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedRGB16(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedPalette148(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedPalette2(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedGray2(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedGrayscale16(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedRGBAlpha8(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedRGBAlpha16(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedGrayscaleAlpha8(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyNonInterlacedGrayscaleAlpha16(
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedRGB8(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedRGB16(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedPalette148(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedPalette2(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedGray2(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedGrayscale16(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedRGBAlpha8(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedRGBAlpha16(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedGrayscaleAlpha8(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
     procedure CopyInterlacedGrayscaleAlpha16(const Pass: Byte;
-      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+      Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
   protected
     {Memory copy methods to encode}
-    procedure EncodeNonInterlacedRGB8(Src, Dest, Trans: pChar);
-    procedure EncodeNonInterlacedRGB16(Src, Dest, Trans: pChar);
-    procedure EncodeNonInterlacedGrayscale16(Src, Dest, Trans: pChar);
-    procedure EncodeNonInterlacedPalette148(Src, Dest, Trans: pChar);
-    procedure EncodeNonInterlacedRGBAlpha8(Src, Dest, Trans: pChar);
-    procedure EncodeNonInterlacedRGBAlpha16(Src, Dest, Trans: pChar);
-    procedure EncodeNonInterlacedGrayscaleAlpha8(Src, Dest, Trans: pChar);
-    procedure EncodeNonInterlacedGrayscaleAlpha16(Src, Dest, Trans: pChar);
-    procedure EncodeInterlacedRGB8(const Pass: Byte; Src, Dest, Trans: pChar);
-    procedure EncodeInterlacedRGB16(const Pass: Byte; Src, Dest, Trans: pChar);
+    procedure EncodeNonInterlacedRGB8(Src, Dest, Trans: PByte);
+    procedure EncodeNonInterlacedRGB16(Src, Dest, Trans: PByte);
+    procedure EncodeNonInterlacedGrayscale16(Src, Dest, Trans: PByte);
+    procedure EncodeNonInterlacedPalette148(Src, Dest, Trans: PByte);
+    procedure EncodeNonInterlacedRGBAlpha8(Src, Dest, Trans: PByte);
+    procedure EncodeNonInterlacedRGBAlpha16(Src, Dest, Trans: PByte);
+    procedure EncodeNonInterlacedGrayscaleAlpha8(Src, Dest, Trans: PByte);
+    procedure EncodeNonInterlacedGrayscaleAlpha16(Src, Dest, Trans: PByte);
+    procedure EncodeInterlacedRGB8(const Pass: Byte; Src, Dest, Trans: PByte);
+    procedure EncodeInterlacedRGB16(const Pass: Byte; Src, Dest, Trans: PByte);
     procedure EncodeInterlacedPalette148(const Pass: Byte;
-      Src, Dest, Trans: pChar);
+      Src, Dest, Trans: PByte);
     procedure EncodeInterlacedGrayscale16(const Pass: Byte;
-      Src, Dest, Trans: pChar);
+      Src, Dest, Trans: PByte);
     procedure EncodeInterlacedRGBAlpha8(const Pass: Byte;
-      Src, Dest, Trans: pChar);
+      Src, Dest, Trans: PByte);
     procedure EncodeInterlacedRGBAlpha16(const Pass: Byte;
-      Src, Dest, Trans: pChar);
+      Src, Dest, Trans: PByte);
     procedure EncodeInterlacedGrayscaleAlpha8(const Pass: Byte;
-      Src, Dest, Trans: pChar);
+      Src, Dest, Trans: PByte);
     procedure EncodeInterlacedGrayscaleAlpha16(const Pass: Byte;
-      Src, Dest, Trans: pChar);
+      Src, Dest, Trans: PByte);
   public
     {Loads the chunk from a stream}
     function LoadFromStream(Stream: TStream; const ChunkName: TChunkName;
@@ -833,10 +833,13 @@ type
   TChunktEXt = class(TChunk)
   private
     fKeyword, fText: string;
+    fKeywordBytes, fTextBytes: AnsiString;
+    procedure SetKeyword(const Value: string);
+    procedure SetText(const Value: string);
   public
     {Keyword and text}
-    property Keyword: string read fKeyword write fKeyword;
-    property Text: string read fText write fText;
+    property Keyword: string read fKeyword write SetKeyword;
+    property Text: string read fText write SetText;
     {Loads the chunk from a stream}
     function LoadFromStream(Stream: TStream; const ChunkName: TChunkName;
       Size: Integer): Boolean; override;
@@ -879,6 +882,155 @@ var
   crc_table: array[0..255] of Cardinal;
   {Flag: has the table been computed? Initially false}
   crc_table_computed: Boolean;
+
+function ByteOffset(Buffer: Pointer; Offset: Integer): PByte;
+var
+  P: PByte;
+begin
+  P := PByte(Buffer);
+  Inc(P, Offset);
+  Result := P;
+end;
+
+function FindNullByte(Buffer: Pointer; Count: Integer): Integer;
+var
+  P: PByte;
+  I: Integer;
+begin
+  Result := -1;
+  if (Buffer = nil) or (Count <= 0) then Exit;
+  P := PByte(Buffer);
+  for I := 0 to Count - 1 do
+  begin
+    if P^ = 0 then
+    begin
+      Result := I;
+      Exit;
+    end;
+    Inc(P);
+  end;
+end;
+
+function BytesToAnsiString(Buffer: Pointer; Count: Integer): AnsiString;
+begin
+  Result := '';
+  if Count <= 0 then Exit;
+  SetLength(Result, Count);
+  Move(Buffer^, Result[1], Count);
+end;
+
+
+
+function ChunkNameFromString(const Value: string): TChunkName;
+var
+  Bytes: AnsiString;
+begin
+  FillChar(Result, SizeOf(Result), 0);
+  Bytes := AnsiString(Value);
+  if Length(Bytes) = SizeOf(Result) then
+    Move(Bytes[1], Result[0], SizeOf(Result));
+end;
+
+function ChunkNameToString(const Value: TChunkName): string;
+var
+  Bytes: AnsiString;
+begin
+  SetLength(Bytes, SizeOf(Value));
+  Move(Value[0], Bytes[1], SizeOf(Value));
+  Result := string(Bytes);
+end;
+
+function ChunkNameEquals(const ChunkName: TChunkName;
+  const Value: string): Boolean;
+var
+  Bytes: AnsiString;
+  I: Integer;
+begin
+  Bytes := AnsiString(Value);
+  Result := Length(Bytes) = SizeOf(ChunkName);
+  if not Result then Exit;
+  for I := 0 to 3 do
+    if Byte(ChunkName[I]) <> Byte(Bytes[I + 1]) then
+    begin
+      Result := False;
+      Exit;
+    end;
+end;
+
+procedure RaiseInvalidTextChunk(Owner: TPngObject);
+begin
+  Owner.RaiseError(EPNGError, 'Invalid PNG text chunk');
+end;
+
+function IsValidTextKeyword(const Keyword: AnsiString): Boolean;
+var
+  I: Integer;
+begin
+  Result := (Length(Keyword) >= 1) and (Length(Keyword) <= 79);
+  if not Result then Exit;
+  for I := 1 to Length(Keyword) do
+    if Keyword[I] = #0 then
+    begin
+      Result := False;
+      Exit;
+    end;
+end;
+
+function ReadStreamExact(Stream: TStream; var Buffer; Count: Integer): Boolean;
+var
+  P: PByte;
+  BytesRead: Integer;
+  Remaining: Integer;
+begin
+  Result := False;
+  if Count < 0 then Exit;
+  if Count = 0 then
+  begin
+    Result := True;
+    Exit;
+  end;
+  P := PByte(@Buffer);
+  Remaining := Count;
+  while Remaining > 0 do
+  begin
+    BytesRead := Stream.Read(P^, Remaining);
+    if (BytesRead <= 0) or (BytesRead > Remaining) then Exit;
+    Inc(P, BytesRead);
+    Dec(Remaining, BytesRead);
+  end;
+  Result := True;
+end;
+
+function WriteStreamExact(Stream: TStream; const Buffer;
+  Count: Cardinal): Boolean;
+var
+  P: PByte;
+  BytesWritten, RequestSize: Integer;
+  Remaining: Cardinal;
+begin
+  Result := False;
+  P := PByte(@Buffer);
+  Remaining := Count;
+  while Remaining > 0 do
+  begin
+    if Remaining > Cardinal(High(Integer)) then
+      RequestSize := High(Integer)
+    else
+      RequestSize := Integer(Remaining);
+    BytesWritten := Stream.Write(P^, RequestSize);
+    if (BytesWritten <= 0) or (BytesWritten > RequestSize) then Exit;
+    Inc(P, BytesWritten);
+    Dec(Remaining, Cardinal(BytesWritten));
+  end;
+  Result := True;
+end;
+
+procedure WriteStreamOrRaise(Stream: TStream; const Buffer;
+  Count: Cardinal);
+begin
+  if not WriteStreamExact(Stream, Buffer, Count) then
+    raise EPngError.Create('Could not write PNG stream');
+end;
 
 {Draw transparent image using transparent color}
 
@@ -1174,7 +1326,8 @@ begin
   if Assigned(ChunkClasses) then
     for i := 0 to ChunkClasses.Count - 1 do
     begin
-      if pChunkClassInfo(ChunkClasses.Item[i])^.ClassName.GetName = Name then
+      if pChunkClassInfo(ChunkClasses.Item[i])^.ClassName.GetName =
+        ChunkNameToString(Name) then
       begin
         NewChunk := pChunkClassInfo(ChunkClasses.Item[i])^.ClassName;
         break;
@@ -1258,55 +1411,55 @@ function DecompressZLIB(const Input: Pointer; InputSize: Integer;
 var
   StreamRec: TZStreamRec;
   Buffer: array[Byte] of Byte;
-  InflateRet: Integer;
+  InflateRet, Produced, PreviousAvailIn, NewOutputSize: Integer;
 begin
-  with StreamRec do
-  begin
-    {Initializes}
-    Result := True;
-    OutputSize := 0;
+  Result := False;
+  Output := nil;
+  OutputSize := 0;
+  ErrorOutput := '';
+  if InputSize < 0 then Exit;
 
-    {Prepares the data to decompress}
-    FillChar(StreamRec, SizeOf(TZStreamRec), #0);
-    InflateInit_(StreamRec, zlib_version, SIZEOF(TZStreamRec));
-    next_in := Input;
-    avail_in := InputSize;
-
-    {Decodes data}
+  FillChar(StreamRec, SizeOf(TZStreamRec), 0);
+  if InflateInit_(StreamRec, zlib_version, SizeOf(TZStreamRec)) <> Z_OK then
+    Exit;
+  try
+    StreamRec.next_in := PByte(Input);
+    StreamRec.avail_in := InputSize;
     repeat
-      {In case it needs an output buffer}
-      if (avail_out = 0) then
-      begin
-        next_out := @Buffer;
-        avail_out := SizeOf(Buffer);
-      end {if (avail_out = 0)};
+      StreamRec.next_out := @Buffer[0];
+      StreamRec.avail_out := SizeOf(Buffer);
+      PreviousAvailIn := StreamRec.avail_in;
+      InflateRet := inflate(StreamRec, Z_NO_FLUSH);
+      Produced := SizeOf(Buffer) - StreamRec.avail_out;
 
-      {Decompress and put in output}
-      InflateRet := inflate(StreamRec, 0);
-      if (InflateRet = Z_STREAM_END) or (InflateRet = 0) then
+      if Produced > 0 then
       begin
-        {Reallocates output buffer}
-        inc(OutputSize, total_out);
+        if Produced > High(Integer) - OutputSize then Exit;
+        NewOutputSize := OutputSize + Produced;
         if Output = nil then
-          GetMem(Output, OutputSize) else ReallocMem(Output, OutputSize);
-        {Copies the new data}
-        CopyMemory(Ptr(Longint(Output) + OutputSize - total_out),
-          @Buffer, total_out);
-      end {if (InflateRet = Z_STREAM_END) or (InflateRet = 0)}
-      {Now tests for errors}
-      else if InflateRet < 0 then
+          GetMem(Output, NewOutputSize)
+        else
+          ReallocMem(Output, NewOutputSize);
+        Move(Buffer[0], ByteOffset(Output, OutputSize)^, Produced);
+        OutputSize := NewOutputSize;
+      end;
+
+      if InflateRet = Z_STREAM_END then
       begin
-        Result := False;
-        ErrorOutput := StreamRec.msg;
-        InflateEnd(StreamRec);
+        Result := True;
+        Break;
+      end;
+      if InflateRet <> Z_OK then
+      begin
+        if StreamRec.msg <> nil then
+          ErrorOutput := string(AnsiString(StreamRec.msg));
         Exit;
-      end {if InflateRet < 0}
-    until InflateRet = Z_STREAM_END;
-
-    {Terminates decompression}
+      end;
+      if (Produced = 0) and (StreamRec.avail_in = PreviousAvailIn) then Exit;
+    until False;
+  finally
     InflateEnd(StreamRec);
-  end {with StreamRec}
-
+  end;
 end;
 
 {Compresses ZLIB into a memory address}
@@ -1317,58 +1470,55 @@ function CompressZLIB(Input: Pointer; InputSize, CompressionLevel: Integer;
 var
   StreamRec: TZStreamRec;
   Buffer: array[Byte] of Byte;
-  DeflateRet: Integer;
+  DeflateRet, Produced, PreviousAvailIn, NewOutputSize: Integer;
 begin
-  with StreamRec do
-  begin
-    Result := True; {By default returns TRUE as everything might have gone ok}
-    OutputSize := 0; {Initialize}
-    {Prepares the data to compress}
-    FillChar(StreamRec, SizeOf(TZStreamRec), #0);
-    DeflateInit_(StreamRec, CompressionLevel, zlib_version, SIZEOF(TZStreamRec));
+  Result := False;
+  Output := nil;
+  OutputSize := 0;
+  ErrorOutput := '';
+  if InputSize < 0 then Exit;
 
-    next_in := Input;
-    avail_in := InputSize;
-
-    while avail_in > 0 do
-    begin
-      {When it needs new buffer to stores the compressed data}
-      if avail_out = 0 then
-      begin
-        {Restore buffer}
-        next_out := @Buffer;
-        avail_out := SizeOf(Buffer);
-      end {if avail_out = 0};
-
-      {Compresses}
+  FillChar(StreamRec, SizeOf(TZStreamRec), 0);
+  if DeflateInit_(StreamRec, CompressionLevel, zlib_version,
+    SizeOf(TZStreamRec)) <> Z_OK then Exit;
+  try
+    StreamRec.next_in := PByte(Input);
+    StreamRec.avail_in := InputSize;
+    repeat
+      StreamRec.next_out := @Buffer[0];
+      StreamRec.avail_out := SizeOf(Buffer);
+      PreviousAvailIn := StreamRec.avail_in;
       DeflateRet := deflate(StreamRec, Z_FINISH);
+      Produced := SizeOf(Buffer) - StreamRec.avail_out;
 
-      if (DeflateRet = Z_STREAM_END) or (DeflateRet = 0) then
+      if Produced > 0 then
       begin
-        {Updates the output memory}
-        inc(OutputSize, total_out);
+        if Produced > High(Integer) - OutputSize then Exit;
+        NewOutputSize := OutputSize + Produced;
         if Output = nil then
-          GetMem(Output, OutputSize) else ReallocMem(Output, OutputSize);
+          GetMem(Output, NewOutputSize)
+        else
+          ReallocMem(Output, NewOutputSize);
+        Move(Buffer[0], ByteOffset(Output, OutputSize)^, Produced);
+        OutputSize := NewOutputSize;
+      end;
 
-        {Copies the new data}
-        CopyMemory(Ptr(Longint(Output) + OutputSize - total_out),
-          @Buffer, total_out);
-      end {if (InflateRet = Z_STREAM_END) or (InflateRet = 0)}
-      {Now tests for errors}
-      else if DeflateRet < 0 then
+      if DeflateRet = Z_STREAM_END then
       begin
-        Result := False;
-        ErrorOutput := StreamRec.msg;
-        DeflateEnd(StreamRec);
+        Result := True;
+        Break;
+      end;
+      if DeflateRet <> Z_OK then
+      begin
+        if StreamRec.msg <> nil then
+          ErrorOutput := string(AnsiString(StreamRec.msg));
         Exit;
-      end {if InflateRet < 0}
-
-    end {while avail_in > 0};
-
-    {Finishes compressing}
+      end;
+      if (Produced = 0) and (StreamRec.avail_in = PreviousAvailIn) then Exit;
+    until False;
+  finally
     DeflateEnd(StreamRec);
-  end {with StreamRec}
-
+  end;
 end;
 
 {TPngPointerList implementation}
@@ -1582,7 +1732,7 @@ function TStream.CopyFrom(Source: TStream; Count: Cardinal): Cardinal;
 const
   MaxBytes = $F000;
 var
-  Buffer: PChar;
+  Buffer: PByte;
   BufSize, N: Cardinal;
 begin
     {If count is zero, copy everything from Source}
@@ -1827,8 +1977,9 @@ begin
   {If it's a registered class, set the chunk name based on the class}
   {name. For instance, if the class name is TChunkgAMA, the GAMA part}
   {will become the chunk name}
+  FillChar(fName, SizeOf(fName), 0);
   ChunkName := Copy(ClassName, Length('TChunk') + 1, Length(ClassName));
-  if Length(ChunkName) = 4 then CopyMemory(@fName[0], @ChunkName[1], 4);
+  if Length(ChunkName) = 4 then fName := ChunkNameFromString(ChunkName);
 
   {Initialize data holder}
   GetMem(fData, 1);
@@ -1851,7 +2002,7 @@ end;
 
 function TChunk.GetChunkName: string;
 begin
-  Result := fName
+  Result := ChunkNameToString(fName)
 end;
 
 {Returns the chunk name 2}
@@ -1871,17 +2022,20 @@ function TChunk.SaveData(Stream: TStream): Boolean;
 var
   ChunkSize, ChunkCRC: Cardinal;
 begin
+  {PNG chunk CRC processing accepts a signed byte count}
+  if DataSize > Cardinal(High(Integer)) then
+    raise EPngError.Create('PNG chunk data is too large');
   {First, write the size for the following data in the chunk}
   ChunkSize := ByteSwap(DataSize);
-  Stream.Write(ChunkSize, 4);
+  WriteStreamOrRaise(Stream, ChunkSize, SizeOf(ChunkSize));
   {The chunk name}
-  Stream.Write(fName, 4);
+  WriteStreamOrRaise(Stream, fName[0], SizeOf(fName));
   {If there is data for the chunk, write it}
-  if DataSize > 0 then Stream.Write(Data^, DataSize);
+  if DataSize > 0 then WriteStreamOrRaise(Stream, Data^, DataSize);
   {Calculates and write CRC}
-  ChunkCRC := update_crc($FFFFFFFF, @fName[0], 4);
+  ChunkCRC := update_crc($FFFFFFFF, @fName[0], SizeOf(fName));
   ChunkCRC := Byteswap(update_crc(ChunkCRC, Data, DataSize) xor $FFFFFFFF);
-  Stream.Write(ChunkCRC, 4);
+  WriteStreamOrRaise(Stream, ChunkCRC, SizeOf(ChunkCRC));
 
   {Returns that everything went ok}
   Result := TRUE;
@@ -1904,15 +2058,30 @@ var
 {$IFDEF CheckCRC}RightCRC: Cardinal; {$ENDIF}
 begin
   {Copies data from source}
+  if Size < 0 then
+  begin
+    Result := False;
+    Exit;
+  end;
   ResizeData(Size);
-  if Size > 0 then Stream.Read(fData^, Size);
+  if (Size > 0) and not ReadStreamExact(Stream, fData^, Size) then
+  begin
+    Owner.RaiseError(EPngUnexpectedEnd, EPngUnexpectedEndText);
+    Result := False;
+    Exit;
+  end;
   {Reads CRC}
-  Stream.Read(CheckCRC, 4);
+  if not ReadStreamExact(Stream, CheckCRC, SizeOf(CheckCRC)) then
+  begin
+    Owner.RaiseError(EPngUnexpectedEnd, EPngUnexpectedEndText);
+    Result := False;
+    Exit;
+  end;
   CheckCrc := ByteSwap(CheckCRC);
 
   {Check if crc readed is valid}
 {$IFDEF CheckCRC}
-  RightCRC := update_crc($FFFFFFFF, @ChunkName[0], 4);
+  RightCRC := update_crc($FFFFFFFF, @ChunkName[0], SizeOf(ChunkName));
   RightCRC := update_crc(RightCRC, fData, Size) xor $FFFFFFFF;
   Result := RightCRC = CheckCrc;
 
@@ -1973,107 +2142,170 @@ function TChunkzTXt.LoadFromStream(Stream: TStream;
 var
   ErrorOutput: string;
   CompressionMethod: Byte;
+  KeywordLength, TextOffset, CompressedSize: Integer;
   Output: Pointer;
   OutputSize: Integer;
 begin
   {Load data from stream and validate}
   Result := inherited LoadFromStream(Stream, ChunkName, Size);
-  if not Result or (Size < 4) then exit;
-  fKeyword := PChar(Data); {Get keyword and compression method bellow}
-  CompressionMethod := pByte(Longint(fKeyword) + Length(fKeyword))^;
+  fKeyword := '';
   fText := '';
+  fKeywordBytes := '';
+  fTextBytes := '';
+  if not Result then Exit;
 
-  {In case the compression is 0 (only one accepted by specs), reads it}
-  if CompressionMethod = 0 then
-  begin
-    Output := nil;
-    if DecompressZLIB(PChar(Longint(Data) + Length(fKeyword) + 2),
-      Size - Length(fKeyword) - 2, Output, OutputSize, ErrorOutput) then
-    begin
-      SetLength(fText, OutputSize);
-      CopyMemory(@fText[1], Output, OutputSize);
-    end {if DecompressZLIB(...};
-    FreeMem(Output);
-  end {if CompressionMethod = 0}
+  {Find the single-byte keyword terminator within this chunk}
+  KeywordLength := FindNullByte(Data, Size);
+  if (KeywordLength < 1) or (KeywordLength > 79) or
+    not IsValidTextKeyword(BytesToAnsiString(Data, KeywordLength)) then
+    RaiseInvalidTextChunk(Owner);
+  TextOffset := KeywordLength + 1;
+  if Size <= TextOffset then RaiseInvalidTextChunk(Owner);
+  fKeywordBytes := BytesToAnsiString(Data, KeywordLength);
+  fKeyword := string(fKeywordBytes);
+  CompressionMethod := PByte(ByteOffset(Data, TextOffset))^;
+  if CompressionMethod <> 0 then RaiseInvalidTextChunk(Owner);
 
+  {The zlib stream follows the method byte}
+  Inc(TextOffset);
+  CompressedSize := Size - TextOffset;
+  if CompressedSize <= 0 then RaiseInvalidTextChunk(Owner);
+  Output := nil;
+  try
+    if not DecompressZLIB(ByteOffset(Data, TextOffset), CompressedSize,
+      Output, OutputSize, ErrorOutput) then
+      RaiseInvalidTextChunk(Owner);
+    if OutputSize < 0 then RaiseInvalidTextChunk(Owner);
+    fTextBytes := BytesToAnsiString(Output, OutputSize);
+    fText := string(fTextBytes);
+  finally
+    if Output <> nil then FreeMem(Output);
+  end;
 end;
 
 {Saving the chunk to a stream}
 
 function TChunkztXt.SaveToStream(Stream: TStream): Boolean;
 var
+  KeywordBytes, TextBytes: AnsiString;
+  KeywordLength: Integer;
   Output: Pointer;
   OutputSize: Integer;
   ErrorOutput: string;
 begin
-  Output := nil; {Initializes output}
-  if fText = '' then fText := ' ';
+  Result := False;
+  if fTextBytes = '' then SetText(' ');
+  KeywordBytes := fKeywordBytes;
+  TextBytes := fTextBytes;
+  if not IsValidTextKeyword(KeywordBytes) then Exit;
+  KeywordLength := Length(KeywordBytes);
+  if Length(TextBytes) > High(Integer) - KeywordLength - 2 then Exit;
 
-  {Compresses the data}
-  if CompressZLIB(@fText[1], Length(fText), Owner.CompressionLevel, Output,
-    OutputSize, ErrorOutput) then
-  begin
-    {Size is length from keyword, plus a null character to divide}
-    {plus the compression method, plus the length of the text (zlib compressed)}
-    ResizeData(Length(fKeyword) + 2 + OutputSize);
+  Output := nil;
+  OutputSize := 0;
+  try
+    if not CompressZLIB(PAnsiChar(TextBytes), Length(TextBytes),
+      Owner.CompressionLevel, Output, OutputSize, ErrorOutput) then Exit;
+    if (OutputSize < 0) or
+      (OutputSize > High(Integer) - KeywordLength - 2) then Exit;
 
-    Fillchar(Data^, DataSize, #0);
-    {Copies the keyword data}
-    if Keyword <> '' then
-      CopyMemory(Data, @fKeyword[1], Length(Keyword));
-    {Compression method 0 (inflate/deflate)}
-    pByte(Ptr(Longint(Data) + Length(Keyword) + 1))^ := 0;
+    {Keyword, single-byte separator, method byte, then compressed text}
+    ResizeData(KeywordLength + 2 + OutputSize);
+    FillChar(Data^, DataSize, 0);
+    Move(KeywordBytes[1], Data^, KeywordLength);
+    PByte(ByteOffset(Data, KeywordLength + 1))^ := 0;
     if OutputSize > 0 then
-      CopyMemory(Ptr(Longint(Data) + Length(Keyword) + 2), Output, OutputSize);
+      Move(Output^, ByteOffset(Data, KeywordLength + 2)^, OutputSize);
 
-    {Let ancestor calculate crc and save}
+    {Let ancestor calculate CRC and save}
     Result := SaveData(Stream);
-  end {if CompressZLIB(...} else Result := False;
-
-  {Frees output}
-  if Output <> nil then FreeMem(Output)
+  finally
+    if Output <> nil then FreeMem(Output);
+  end;
 end;
 
 {TChunktEXt implementation}
 
 {Assigns from another text chunk}
 
+procedure TChunktEXt.SetKeyword(const Value: string);
+begin
+  fKeyword := Value;
+  fKeywordBytes := AnsiString(Value);
+end;
+
+procedure TChunktEXt.SetText(const Value: string);
+begin
+  fText := Value;
+  fTextBytes := AnsiString(Value);
+end;
+
 procedure TChunktEXt.Assign(Source: TChunk);
 begin
   fKeyword := TChunktEXt(Source).fKeyword;
   fText := TChunktEXt(Source).fText;
+  fKeywordBytes := TChunktEXt(Source).fKeywordBytes;
+  fTextBytes := TChunktEXt(Source).fTextBytes;
 end;
 
 {Loading the chunk from a stream}
 
 function TChunktEXt.LoadFromStream(Stream: TStream;
   const ChunkName: TChunkName; Size: Integer): Boolean;
+var
+  KeywordLength, TextOffset: Integer;
 begin
   {Load data from stream and validate}
   Result := inherited LoadFromStream(Stream, ChunkName, Size);
-  if not Result or (Size < 3) then exit;
-  {Get text}
-  fKeyword := PChar(Data);
-  SetLength(fText, Size - Length(fKeyword) - 1);
-  CopyMemory(@fText[1], Ptr(Longint(Data) + Length(fKeyword) + 1),
-    Length(fText));
+  fKeyword := '';
+  fText := '';
+  fKeywordBytes := '';
+  fTextBytes := '';
+  if not Result or (Self is TChunkzTXt) then Exit;
+
+  {The keyword is terminated by a single zero byte}
+  KeywordLength := FindNullByte(Data, Size);
+  if (KeywordLength < 1) or (KeywordLength > 79) then
+    RaiseInvalidTextChunk(Owner);
+  fKeywordBytes := BytesToAnsiString(Data, KeywordLength);
+  fKeyword := string(fKeywordBytes);
+  if not IsValidTextKeyword(fKeywordBytes) then
+    RaiseInvalidTextChunk(Owner);
+  TextOffset := KeywordLength + 1;
+  fTextBytes := BytesToAnsiString(ByteOffset(Data, TextOffset),
+    Size - TextOffset);
+  fText := string(fTextBytes);
 end;
 
 {Saving the chunk to a stream}
 
 function TChunktEXt.SaveToStream(Stream: TStream): Boolean;
+var
+  KeywordBytes, TextBytes: AnsiString;
+  KeywordLength: Integer;
 begin
-  {Size is length from keyword, plus a null character to divide}
-  {plus the length of the text}
-  ResizeData(Length(fKeyword) + 1 + Length(fText));
-  Fillchar(Data^, DataSize, #0);
-  {Copy data}
-  if Keyword <> '' then
-    CopyMemory(Data, @fKeyword[1], Length(Keyword));
-  if Text <> '' then
-    CopyMemory(Ptr(Longint(Data) + Length(Keyword) + 1), @fText[1],
-      Length(Text));
-  {Let ancestor calculate crc and save}
+  KeywordBytes := fKeywordBytes;
+  TextBytes := fTextBytes;
+  if not IsValidTextKeyword(KeywordBytes) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  KeywordLength := Length(KeywordBytes);
+  if Length(TextBytes) > High(Integer) - KeywordLength - 1 then
+  begin
+    Result := False;
+    Exit;
+  end;
+
+  {Keyword, single-byte separator, then text}
+  ResizeData(KeywordLength + 1 + Length(TextBytes));
+  FillChar(Data^, DataSize, 0);
+  Move(KeywordBytes[1], Data^, KeywordLength);
+  if Length(TextBytes) > 0 then
+    Move(TextBytes[1], ByteOffset(Data, KeywordLength + 1)^,
+      Length(TextBytes));
+  {Let ancestor calculate CRC and save}
   Result := inherited SaveToStream(Stream);
 end;
 
@@ -2487,12 +2719,13 @@ end;
 {Reads from ZLIB}
 
 function TChunkIDAT.IDATZlibRead(var ZLIBStream: TZStreamRec2;
-  Buffer: Pointer; Count: Integer; var EndPos: Integer;
+  Buffer: Pointer; Count: Integer; var EndPos: Int64;
   var crcfile: Cardinal): Integer;
 var
-  ProcResult: Integer;
-  IDATHeader: array[0..3] of char;
+  ProcResult, NextChunkLength, BytesToRead: Integer;
+  IDATHeader: TChunkName;
   IDATCRC: Cardinal;
+  RemainingBytes: Int64;
 begin
   {Uses internal record pointed by ZLIBStream to gather information}
   with ZLIBStream, ZLIBStream.zlib do
@@ -2510,7 +2743,12 @@ begin
         (avail_in = 0) then
       begin
         {End this chunk by reading and testing the crc value}
-        fStream.Read(IDATCRC, 4);
+        if not ReadStreamExact(fStream, IDATCRC, SizeOf(IDATCRC)) then
+        begin
+          Owner.RaiseError(EPNGUnexpectedEnd, EPNGUnexpectedEndText);
+          Result := -1;
+          Exit;
+        end;
 
 {$IFDEF CheckCRC}
         if crcfile xor $FFFFFFFF <> Cardinal(ByteSwap(IDATCRC)) then
@@ -2522,11 +2760,28 @@ begin
 {$ENDIF}
 
         {Start reading the next chunk}
-        fStream.Read(EndPos, 4); {Reads next chunk size}
-        fStream.Read(IDATHeader[0], 4); {Next chunk header}
+        if not ReadStreamExact(fStream, NextChunkLength, SizeOf(NextChunkLength)) then
+        begin
+          Owner.RaiseError(EPNGUnexpectedEnd, EPNGUnexpectedEndText);
+          Result := -1;
+          Exit;
+        end;
+        NextChunkLength := ByteSwap(NextChunkLength);
+        if NextChunkLength < 0 then
+        begin
+          Owner.RaiseError(EPNGSizeExceeds, EPNGSizeExceedsText);
+          Result := -1;
+          Exit;
+        end;
+        if not ReadStreamExact(fStream, IDATHeader[0], SizeOf(IDATHeader)) then
+        begin
+          Owner.RaiseError(EPNGUnexpectedEnd, EPNGUnexpectedEndText);
+          Result := -1;
+          Exit;
+        end;
         {It must be a IDAT chunk since image data is required and PNG}
         {specification says that multiple IDAT chunks must be consecutive}
-        if IDATHeader <> 'IDAT' then
+        if not ChunkNameEquals(IDATHeader, 'IDAT') then
         begin
           Owner.RaiseError(EPNGMissingMultipleIDAT, EPNGMissingMultipleIDATText);
           result := -1;
@@ -2535,20 +2790,35 @@ begin
 
         {Calculate chunk name part of the crc}
 {$IFDEF CheckCRC}
-        crcfile := update_crc($FFFFFFFF, @IDATHeader[0], 4);
+        crcfile := update_crc($FFFFFFFF, @IDATHeader[0], SizeOf(IDATHeader));
 {$ENDIF}
-        EndPos := fStream.Position + ByteSwap(EndPos);
+        EndPos := fStream.Position + Int64(NextChunkLength);
+        if NextChunkLength = 0 then Continue;
       end;
 
 
       {In case it needs compressed data to read from}
       if avail_in = 0 then
       begin
-        {In case it's trying to read more than it is avaliable}
-        if fStream.Position + ZLIBAllocate > EndPos then
-          avail_in := fStream.Read(Data^, EndPos - fStream.Position)
+        {Read only bytes remaining in the current IDAT chunk}
+        RemainingBytes := EndPos - fStream.Position;
+        if RemainingBytes <= 0 then
+        begin
+          Owner.RaiseError(EPNGUnexpectedEnd, EPNGUnexpectedEndText);
+          Result := -1;
+          Exit;
+        end;
+        if RemainingBytes > ZLIBAllocate then
+          BytesToRead := ZLIBAllocate
         else
-          avail_in := fStream.Read(Data^, ZLIBAllocate);
+          BytesToRead := Integer(RemainingBytes);
+        if not ReadStreamExact(fStream, Data^, BytesToRead) then
+        begin
+          Owner.RaiseError(EPNGUnexpectedEnd, EPNGUnexpectedEndText);
+          Result := -1;
+          Exit;
+        end;
+        avail_in := BytesToRead;
         {Update crc}
 {$IFDEF CheckCRC}
         crcfile := update_crc(crcfile, Data, avail_in);
@@ -2597,18 +2867,18 @@ const
 {Copy interlaced images with 1 byte for R, G, B}
 
 procedure TChunkIDAT.CopyInterlacedRGB8(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Dest := pChar(Longint(Dest) + Col * 3);
+  Dest := PByte(Longint(Dest) + Col * 3);
   repeat
     {Copy this row}
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
 
     {Move to next column}
     inc(Src, 3);
@@ -2620,23 +2890,23 @@ end;
 {Copy interlaced images with 2 bytes for R, G, B}
 
 procedure TChunkIDAT.CopyInterlacedRGB16(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Dest := pChar(Longint(Dest) + Col * 3);
+  Dest := PByte(Longint(Dest) + Col * 3);
   repeat
     {Copy this row}
-    Byte(Dest^) := Owner.GammaTable[pByte(Longint(Src) + 4)^]; inc(Dest);
-    Byte(Dest^) := Owner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := Owner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
+    Dest^ := Owner.GammaTable[pByte(Longint(Src) + 4)^]; inc(Dest);
+    Dest^ := Owner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := Owner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
 {$IFDEF Store16bits}
     {Copy extra pixel values}
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 5)^]; inc(Extra);
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 3)^]; inc(Extra);
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 5)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 3)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Extra);
 {$ENDIF}
 
     {Move to next column}
@@ -2649,13 +2919,13 @@ end;
 {Copy ímages with palette using bit depths 1, 4 or 8}
 
 procedure TChunkIDAT.CopyInterlacedPalette148(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 const
   BitTable: array[1..8] of Integer = ($1, $3, 0, $F, 0, 0, 0, $FF);
   StartBit: array[1..8] of Integer = (7, 0, 0, 4, 0, 0, 0, 0);
 var
   CurBit, Col: Integer;
-  Dest2: PChar;
+  Dest2: PByte;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
@@ -2664,9 +2934,9 @@ begin
     CurBit := StartBit[Header.BitDepth];
     repeat
       {Adjust pointer to pixel byte bounds}
-      Dest2 := pChar(Longint(Dest) + (Header.BitDepth * Col) div 8);
+      Dest2 := PByte(Longint(Dest) + (Header.BitDepth * Col) div 8);
       {Copy data}
-      Byte(Dest2^) := Byte(Dest2^) or
+      Dest2^ := Byte(Dest2^) or
         (((Byte(Src^) shr CurBit) and BitTable[Header.BitDepth])
         shl (StartBit[Header.BitDepth] - (Col * Header.BitDepth mod 8)));
 
@@ -2684,10 +2954,10 @@ end;
 {Copy ímages with palette using bit depth 2}
 
 procedure TChunkIDAT.CopyInterlacedPalette2(const Pass: Byte; Src, Dest,
-  Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   CurBit, Col: Integer;
-  Dest2: PChar;
+  Dest2: PByte;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
@@ -2696,9 +2966,9 @@ begin
     CurBit := 6;
     repeat
       {Adjust pointer to pixel byte bounds}
-      Dest2 := pChar(Longint(Dest) + Col div 2);
+      Dest2 := PByte(Longint(Dest) + Col div 2);
       {Copy data}
-      Byte(Dest2^) := Byte(Dest2^) or (((Byte(Src^) shr CurBit) and $3)
+      Dest2^ := Byte(Dest2^) or (((Byte(Src^) shr CurBit) and $3)
         shl (4 - (4 * Col) mod 8));
       {Move to next column}
       inc(Col, ColumnIncrement[Pass]);
@@ -2714,10 +2984,10 @@ end;
 {Copy ímages with grayscale using bit depth 2}
 
 procedure TChunkIDAT.CopyInterlacedGray2(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   CurBit, Col: Integer;
-  Dest2: PChar;
+  Dest2: PByte;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
@@ -2726,9 +2996,9 @@ begin
     CurBit := 6;
     repeat
       {Adjust pointer to pixel byte bounds}
-      Dest2 := pChar(Longint(Dest) + Col div 2);
+      Dest2 := PByte(Longint(Dest) + Col div 2);
       {Copy data}
-      Byte(Dest2^) := Byte(Dest2^) or ((((Byte(Src^) shr CurBit) shl 2) and $F)
+      Dest2^ := Byte(Dest2^) or ((((Byte(Src^) shr CurBit) shl 2) and $F)
         shl (4 - (Col * 4) mod 8));
       {Move to next column}
       inc(Col, ColumnIncrement[Pass]);
@@ -2744,18 +3014,18 @@ end;
 {Copy ímages with palette using 2 bytes for each pixel}
 
 procedure TChunkIDAT.CopyInterlacedGrayscale16(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Dest := pChar(Longint(Dest) + Col);
+  Dest := PByte(Longint(Dest) + Col);
   repeat
     {Copy this row}
     Dest^ := Src^; inc(Dest);
 {$IFDEF Store16bits}
-    Extra^ := pChar(Longint(Src) + 1)^; inc(Extra);
+    Extra^ := PByte(Longint(Src) + 1)^; inc(Extra);
 {$ENDIF}
 
     {Move to next column}
@@ -2768,20 +3038,20 @@ end;
 {Decodes interlaced RGB alpha with 1 byte for each sample}
 
 procedure TChunkIDAT.CopyInterlacedRGBAlpha8(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Dest := pChar(Longint(Dest) + Col * 3);
-  Trans := pChar(Longint(Trans) + Col);
+  Dest := PByte(Longint(Dest) + Col * 3);
+  Trans := PByte(Longint(Trans) + Col);
   repeat
     {Copy this row and alpha value}
-    Trans^ := pChar(Longint(Src) + 3)^;
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
+    Trans^ := PByte(Longint(Src) + 3)^;
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
 
     {Move to next column}
     inc(Src, 4);
@@ -2794,25 +3064,25 @@ end;
 {Decodes interlaced RGB alpha with 2 bytes for each sample}
 
 procedure TChunkIDAT.CopyInterlacedRGBAlpha16(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Dest := pChar(Longint(Dest) + Col * 3);
-  Trans := pChar(Longint(Trans) + Col);
+  Dest := PByte(Longint(Dest) + Col * 3);
+  Trans := PByte(Longint(Trans) + Col);
   repeat
     {Copy this row and alpha value}
-    Trans^ := pChar(Longint(Src) + 6)^;
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 4)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
+    Trans^ := PByte(Longint(Src) + 6)^;
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 4)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
 {$IFDEF Store16bits}
     {Copy extra pixel values}
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 5)^]; inc(Extra);
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 3)^]; inc(Extra);
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 5)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 3)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Extra);
 {$ENDIF}
 
     {Move to next column}
@@ -2826,14 +3096,14 @@ end;
 {Decodes 8 bit grayscale image followed by an alpha sample}
 
 procedure TChunkIDAT.CopyInterlacedGrayscaleAlpha8(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   Col: Integer;
 begin
   {Get first column, pointers to the data and enter in loop}
   Col := ColumnStart[Pass];
-  Dest := pChar(Longint(Dest) + Col);
-  Trans := pChar(Longint(Trans) + Col);
+  Dest := PByte(Longint(Dest) + Col);
+  Trans := PByte(Longint(Trans) + Col);
   repeat
     {Copy this grayscale value and alpha}
     Dest^ := Src^; inc(Src);
@@ -2849,17 +3119,17 @@ end;
 {Decodes 16 bit grayscale image followed by an alpha sample}
 
 procedure TChunkIDAT.CopyInterlacedGrayscaleAlpha16(const Pass: Byte;
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   Col: Integer;
 begin
   {Get first column, pointers to the data and enter in loop}
   Col := ColumnStart[Pass];
-  Dest := pChar(Longint(Dest) + Col);
-  Trans := pChar(Longint(Trans) + Col);
+  Dest := PByte(Longint(Dest) + Col);
+  Trans := PByte(Longint(Trans) + Col);
   repeat
 {$IFDEF Store16bits}
-    Extra^ := pChar(Longint(Src) + 1)^; inc(Extra);
+    Extra^ := PByte(Longint(Src) + 1)^; inc(Extra);
 {$ENDIF}
     {Copy this grayscale value and alpha, transforming 16 bits into 8}
     Dest^ := Src^; inc(Src, 2);
@@ -2880,9 +3150,9 @@ var
   CurrentPass: Byte;
   PixelsThisRow: Integer;
   CurrentRow: Integer;
-  Trans, Data{$IFDEF Store16bits}, Extra{$ENDIF}: pChar;
+  Trans, Data{$IFDEF Store16bits}, Extra{$ENDIF}: PByte;
   CopyProc: procedure(const Pass: Byte; Src, Dest,
-    Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar) of object;
+    Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte) of object;
 begin
 
   CopyProc := nil; {Initialize}
@@ -2973,16 +3243,16 @@ end;
 {Copy 8 bits RGB image}
 
 procedure TChunkIDAT.CopyNonInterlacedRGB8(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   I: Integer;
 begin
   for I := 1 to ImageWidth do
   begin
     {Copy pixel values}
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
     {Move to next pixel}
     inc(Src, 3);
   end {for I}
@@ -2991,7 +3261,7 @@ end;
 {Copy 16 bits RGB image}
 
 procedure TChunkIDAT.CopyNonInterlacedRGB16(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   I: Integer;
 begin
@@ -3000,14 +3270,14 @@ begin
     //Since windows does not supports 2 bytes for
     //each R, G, B value, the method will read only 1 byte from it
     {Copy pixel values}
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 4)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 4)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
 {$IFDEF Store16bits}
     {Copy extra pixel values}
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 5)^]; inc(Extra);
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 3)^]; inc(Extra);
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 5)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 3)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Extra);
 {$ENDIF}
 
     {Move to next pixel}
@@ -3018,7 +3288,7 @@ end;
 {Copy types using palettes (1, 4 or 8 bits per pixel)}
 
 procedure TChunkIDAT.CopyNonInterlacedPalette148(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 begin
   {It's simple as copying the data}
   CopyMemory(Dest, Src, Row_Bytes);
@@ -3027,15 +3297,15 @@ end;
 {Copy grayscale types using 2 bits for each pixel}
 
 procedure TChunkIDAT.CopyNonInterlacedGray2(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   i: Integer;
 begin
   {2 bits is not supported, this routine will converted into 4 bits}
   for i := 1 to Row_Bytes do
   begin
-    Byte(Dest^) := ((Byte(Src^) shr 2) and $F) or ((Byte(Src^)) and $F0); inc(Dest);
-    Byte(Dest^) := ((Byte(Src^) shl 2) and $F) or ((Byte(Src^) shl 4) and $F0); inc(Dest);
+    Dest^ := ((Byte(Src^) shr 2) and $F) or ((Byte(Src^)) and $F0); inc(Dest);
+    Dest^ := ((Byte(Src^) shl 2) and $F) or ((Byte(Src^) shl 4) and $F0); inc(Dest);
     inc(Src);
   end {FOR i}
 end;
@@ -3043,15 +3313,15 @@ end;
 {Copy types using palette with 2 bits for each pixel}
 
 procedure TChunkIDAT.CopyNonInterlacedPalette2(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   i: Integer;
 begin
   {2 bits is not supported, this routine will converted into 4 bits}
   for i := 1 to Row_Bytes do
   begin
-    Byte(Dest^) := ((Byte(Src^) shr 4) and $3) or ((Byte(Src^) shr 2) and $30); inc(Dest);
-    Byte(Dest^) := (Byte(Src^) and $3) or ((Byte(Src^) shl 2) and $30); inc(Dest);
+    Dest^ := ((Byte(Src^) shr 4) and $3) or ((Byte(Src^) shr 2) and $30); inc(Dest);
+    Dest^ := (Byte(Src^) and $3) or ((Byte(Src^) shl 2) and $30); inc(Dest);
     inc(Src);
   end {FOR i}
 end;
@@ -3059,7 +3329,7 @@ end;
 {Copy grayscale images with 16 bits}
 
 procedure TChunkIDAT.CopyNonInterlacedGrayscale16(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   I: Integer;
 begin
@@ -3069,7 +3339,7 @@ begin
     {mode, so reduce to 8}
     Dest^ := Src^; inc(Dest);
 {$IFDEF Store16bits}
-    Extra^ := pChar(Longint(Src) + 1)^; inc(Extra);
+    Extra^ := PByte(Longint(Src) + 1)^; inc(Extra);
 {$ENDIF}
 
     {Move to next pixel}
@@ -3080,17 +3350,17 @@ end;
 {Copy 8 bits per sample RGB images followed by an alpha byte}
 
 procedure TChunkIDAT.CopyNonInterlacedRGBAlpha8(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   i: Integer;
 begin
   for I := 1 to ImageWidth do
   begin
     {Copy pixel values and transparency}
-    Trans^ := pChar(Longint(Src) + 3)^;
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
+    Trans^ := PByte(Longint(Src) + 3)^;
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
     {Move to next pixel}
     inc(Src, 4); inc(Trans);
   end {for I}
@@ -3099,7 +3369,7 @@ end;
 {Copy 16 bits RGB image with alpha using 2 bytes for each sample}
 
 procedure TChunkIDAT.CopyNonInterlacedRGBAlpha16(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   I: Integer;
 begin
@@ -3107,15 +3377,15 @@ begin
   begin
     //Copy rgb and alpha values (transforming from 16 bits to 8 bits)
     {Copy pixel values}
-    Trans^ := pChar(Longint(Src) + 6)^;
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 4)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
+    Trans^ := PByte(Longint(Src) + 6)^;
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 4)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.GammaTable[pByte(Longint(Src))^]; inc(Dest);
 {$IFDEF Store16bits}
     {Copy extra pixel values}
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 5)^]; inc(Extra);
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 3)^]; inc(Extra);
-    Byte(Extra^) := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 5)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 3)^]; inc(Extra);
+    Extra^ := fOwner.GammaTable[pByte(Longint(Src) + 1)^]; inc(Extra);
 {$ENDIF}
     {Move to next pixel}
     inc(Src, 8); inc(Trans);
@@ -3125,7 +3395,7 @@ end;
 {Copy 8 bits per sample grayscale followed by alpha}
 
 procedure TChunkIDAT.CopyNonInterlacedGrayscaleAlpha8(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   I: Integer;
 begin
@@ -3141,7 +3411,7 @@ end;
 {Copy 16 bits per sample grayscale followed by alpha}
 
 procedure TChunkIDAT.CopyNonInterlacedGrayscaleAlpha16(
-  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar);
+  Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte);
 var
   I: Integer;
 begin
@@ -3149,7 +3419,7 @@ begin
   begin
     {Copy alpha value and then gray value}
 {$IFDEF Store16bits}
-    Extra^ := pChar(Longint(Src) + 1)^; inc(Extra);
+    Extra^ := PByte(Longint(Src) + 1)^; inc(Extra);
 {$ENDIF}
     Dest^ := Src^; inc(Src, 2);
     Trans^ := Src^; inc(Src, 2);
@@ -3163,9 +3433,9 @@ procedure TChunkIDAT.DecodeNonInterlaced(Stream: TStream;
   var ZLIBStream: TZStreamRec2; const Size: Integer; var crcfile: Cardinal);
 var
   j: Cardinal;
-  Trans, Data{$IFDEF Store16bits}, Extra{$ENDIF}: pChar;
+  Trans, Data{$IFDEF Store16bits}, Extra{$ENDIF}: PByte;
   CopyProc: procedure(
-    Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: pChar) of object;
+    Src, Dest, Trans{$IFDEF Store16bits}, Extra{$ENDIF}: PByte) of object;
 begin
   CopyProc := nil; {Initialize}
   {Determines the method to copy the image data}
@@ -3319,35 +3589,42 @@ begin
 
   {Initialize to calculate CRC}
 {$IFDEF CheckCRC}
-  CRCFile := update_crc($FFFFFFFF, @ChunkName[0], 4);
+  CRCFile := update_crc($FFFFFFFF, @ChunkName[0], SizeOf(ChunkName));
 {$ENDIF}
 
   Owner.GetPixelInfo(Row_Bytes, Offset); {Obtain line information}
   ZLIBStream := ZLIBInitInflate(Stream); {Initializes decompression}
 
   {Calculate ending position for the current IDAT chunk}
-  EndPos := Stream.Position + Size;
+  EndPos := Stream.Position + Int64(Size);
+  Row_Buffer[False] := nil;
+  Row_Buffer[True] := nil;
+  try
+    {Allocate memory}
+    GetMem(Row_Buffer[false], Row_Bytes + 1);
+    GetMem(Row_Buffer[true], Row_Bytes + 1);
+    ZeroMemory(Row_Buffer[false], Row_bytes + 1);
+    {Set the variable to alternate the Row_Buffer item to use}
+    RowUsed := TRUE;
 
-  {Allocate memory}
-  GetMem(Row_Buffer[false], Row_Bytes + 1);
-  GetMem(Row_Buffer[true], Row_Bytes + 1);
-  ZeroMemory(Row_Buffer[false], Row_bytes + 1);
-  {Set the variable to alternate the Row_Buffer item to use}
-  RowUsed := TRUE;
-
-  {Call special methods for the different interlace methods}
-  case Owner.InterlaceMethod of
-    imNone: DecodeNonInterlaced(stream, ZLIBStream, Size, crcfile);
-    imAdam7: DecodeInterlacedAdam7(stream, ZLIBStream, size, crcfile);
+    {Call special methods for the different interlace methods}
+    case Owner.InterlaceMethod of
+      imNone: DecodeNonInterlaced(stream, ZLIBStream, Size, crcfile);
+      imAdam7: DecodeInterlacedAdam7(stream, ZLIBStream, size, crcfile);
+    end;
+  finally
+    if Row_Buffer[False] <> nil then FreeMem(Row_Buffer[False], Row_Bytes + 1);
+    if Row_Buffer[True] <> nil then FreeMem(Row_Buffer[True], Row_Bytes + 1);
+    ZLIBTerminateInflate(ZLIBStream); {Terminates decompression}
   end;
 
-  {Free memory}
-  ZLIBTerminateInflate(ZLIBStream); {Terminates decompression}
-  FreeMem(Row_Buffer[False], Row_Bytes + 1);
-  FreeMem(Row_Buffer[True], Row_Bytes + 1);
-
   {Now checks CRC}
-  Stream.Read(CRCCheck, 4);
+  if not ReadStreamExact(Stream, CRCCheck, SizeOf(CRCCheck)) then
+  begin
+    Owner.RaiseError(EPNGUnexpectedEnd, EPNGUnexpectedEndText);
+    Result := False;
+    Exit;
+  end;
 {$IFDEF CheckCRC}
   CRCFile := CRCFile xor $FFFFFFFF;
   CRCCheck := ByteSwap(CRCCheck);
@@ -3364,7 +3641,7 @@ begin
 end;
 
 const
-  IDATHeader: array[0..3] of char = ('I', 'D', 'A', 'T');
+  IDATHeader: TChunkName = ('I', 'D', 'A', 'T');
   BUFFER = 5;
 
 {Saves the IDAT chunk to a stream}
@@ -3431,15 +3708,15 @@ var
 begin
   {Writes IDAT header}
   ChunkLen := ByteSwap(Length);
-  Stream.Write(ChunkLen, 4); {Chunk length}
-  Stream.Write(IDATHeader[0], 4); {Idat header}
-  CRC := update_crc($FFFFFFFF, @IDATHeader[0], 4); {Crc part for header}
+  WriteStreamOrRaise(Stream, ChunkLen, SizeOf(ChunkLen)); {Chunk length}
+  WriteStreamOrRaise(Stream, IDATHeader[0], SizeOf(IDATHeader)); {Idat header}
+  CRC := update_crc($FFFFFFFF, @IDATHeader[0], SizeOf(IDATHeader)); {Crc part for header}
 
   {Writes IDAT data and calculates CRC for data}
-  Stream.Write(Data^, Length);
+  if Length > 0 then WriteStreamOrRaise(Stream, Data^, Length);
   CRC := Byteswap(update_crc(CRC, Data, Length) xor $FFFFFFFF);
   {Writes final CRC}
-  Stream.Write(CRC, 4);
+  WriteStreamOrRaise(Stream, CRC, SizeOf(CRC));
 end;
 
 {Compress and writes IDAT chunk data}
@@ -3502,16 +3779,16 @@ end;
 
 {Copy memory to encode RGB image with 1 byte for each color sample}
 
-procedure TChunkIDAT.EncodeNonInterlacedRGB8(Src, Dest, Trans: pChar);
+procedure TChunkIDAT.EncodeNonInterlacedRGB8(Src, Dest, Trans: PByte);
 var
   I: Integer;
 begin
   for I := 1 to ImageWidth do
   begin
     {Copy pixel values}
-    Byte(Dest^) := fOwner.InverseGamma[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.InverseGamma[pByte(Longint(Src) + 1)^]; inc(Dest);
-    Byte(Dest^) := fOwner.InverseGamma[pByte(Longint(Src))^]; inc(Dest);
+    Dest^ := fOwner.InverseGamma[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.InverseGamma[pByte(Longint(Src) + 1)^]; inc(Dest);
+    Dest^ := fOwner.InverseGamma[pByte(Longint(Src))^]; inc(Dest);
     {Move to next pixel}
     inc(Src, 3);
   end {for I}
@@ -3519,7 +3796,7 @@ end;
 
 {Copy memory to encode RGB images with 16 bits for each color sample}
 
-procedure TChunkIDAT.EncodeNonInterlacedRGB16(Src, Dest, Trans: pChar);
+procedure TChunkIDAT.EncodeNonInterlacedRGB16(Src, Dest, Trans: PByte);
 var
   I: Integer;
 begin
@@ -3539,7 +3816,7 @@ end;
 
 {Copy memory to encode types using palettes (1, 4 or 8 bits per pixel)}
 
-procedure TChunkIDAT.EncodeNonInterlacedPalette148(Src, Dest, Trans: pChar);
+procedure TChunkIDAT.EncodeNonInterlacedPalette148(Src, Dest, Trans: PByte);
 begin
   {It's simple as copying the data}
   CopyMemory(Dest, Src, Row_Bytes);
@@ -3547,7 +3824,7 @@ end;
 
 {Copy memory to encode grayscale images with 2 bytes for each sample}
 
-procedure TChunkIDAT.EncodeNonInterlacedGrayscale16(Src, Dest, Trans: pChar);
+procedure TChunkIDAT.EncodeNonInterlacedGrayscale16(Src, Dest, Trans: PByte);
 var
   I: Integer;
 begin
@@ -3563,16 +3840,16 @@ end;
 
 {Encode images using RGB followed by an alpha value using 1 byte for each}
 
-procedure TChunkIDAT.EncodeNonInterlacedRGBAlpha8(Src, Dest, Trans: pChar);
+procedure TChunkIDAT.EncodeNonInterlacedRGBAlpha8(Src, Dest, Trans: PByte);
 var
   i: Integer;
 begin
   {Copy the data to the destination, including data from Trans pointer}
   for i := 1 to ImageWidth do
   begin
-    Byte(Dest^) := Owner.InverseGamma[PByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := Owner.InverseGamma[PByte(Longint(Src) + 1)^]; inc(Dest);
-    Byte(Dest^) := Owner.InverseGamma[PByte(Longint(Src))^]; inc(Dest);
+    Dest^ := Owner.InverseGamma[PByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := Owner.InverseGamma[PByte(Longint(Src) + 1)^]; inc(Dest);
+    Dest^ := Owner.InverseGamma[PByte(Longint(Src))^]; inc(Dest);
     Dest^ := Trans^; inc(Dest);
     inc(Src, 3); inc(Trans);
   end {for i};
@@ -3580,7 +3857,7 @@ end;
 
 {Encode images using RGB followed by an alpha value using 2 byte for each}
 
-procedure TChunkIDAT.EncodeNonInterlacedRGBAlpha16(Src, Dest, Trans: pChar);
+procedure TChunkIDAT.EncodeNonInterlacedRGBAlpha16(Src, Dest, Trans: PByte);
 var
   i: Integer;
 begin
@@ -3598,7 +3875,7 @@ end;
 {Encode grayscale images followed by an alpha value using 1 byte for each}
 
 procedure TChunkIDAT.EncodeNonInterlacedGrayscaleAlpha8(
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   i: Integer;
 begin
@@ -3614,7 +3891,7 @@ end;
 {Encode grayscale images followed by an alpha value using 2 byte for each}
 
 procedure TChunkIDAT.EncodeNonInterlacedGrayscaleAlpha16(
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   i: Integer;
 begin
@@ -3635,11 +3912,11 @@ var
   {Current line}
   j: Cardinal;
   {Pointers to image data}
-  Data, Trans: PChar;
+  Data, Trans: PByte;
   {Filter used for this line}
   Filter: Byte;
   {Method which will copy the data into the buffer}
-  CopyProc: procedure(Src, Dest, Trans: pChar) of object;
+  CopyProc: procedure(Src, Dest, Trans: PByte) of object;
 begin
   CopyProc := nil; {Initialize to avoid warnings}
   {Defines the method to copy the data to the buffer depending on}
@@ -3701,18 +3978,18 @@ end;
 {each color sample}
 
 procedure TChunkIDAT.EncodeInterlacedRGB8(const Pass: Byte;
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Src := pChar(Longint(Src) + Col * 3);
+  Src := PByte(Longint(Src) + Col * 3);
   repeat
     {Copy this row}
-    Byte(Dest^) := fOwner.InverseGamma[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := fOwner.InverseGamma[pByte(Longint(Src) + 1)^]; inc(Dest);
-    Byte(Dest^) := fOwner.InverseGamma[pByte(Longint(Src))^]; inc(Dest);
+    Dest^ := fOwner.InverseGamma[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := fOwner.InverseGamma[pByte(Longint(Src) + 1)^]; inc(Dest);
+    Dest^ := fOwner.InverseGamma[pByte(Longint(Src))^]; inc(Dest);
 
     {Move to next column}
     inc(Src, ColumnIncrement[Pass] * 3);
@@ -3723,13 +4000,13 @@ end;
 {Copy memory to encode interlaced RGB images with 2 bytes each color sample}
 
 procedure TChunkIDAT.EncodeInterlacedRGB16(const Pass: Byte;
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Src := pChar(Longint(Src) + Col * 3);
+  Src := PByte(Longint(Src) + Col * 3);
   repeat
     {Copy this row}
     pWord(Dest)^ := Owner.InverseGamma[pByte(Longint(Src) + 2)^]; inc(Dest, 2);
@@ -3746,13 +4023,13 @@ end;
 {1, 4, 8 (each pixel in the image)}
 
 procedure TChunkIDAT.EncodeInterlacedPalette148(const Pass: Byte;
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 const
   BitTable: array[1..8] of Integer = ($1, $3, 0, $F, 0, 0, 0, $FF);
   StartBit: array[1..8] of Integer = (7, 0, 0, 4, 0, 0, 0, 0);
 var
   CurBit, Col: Integer;
-  Src2: PChar;
+  Src2: PByte;
 begin
   {Clean the line}
   fillchar(Dest^, Row_Bytes, #0);
@@ -3764,9 +4041,9 @@ begin
       CurBit := StartBit[biBitCount];
       repeat
         {Adjust pointer to pixel byte bounds}
-        Src2 := pChar(Longint(Src) + (biBitCount * Col) div 8);
+        Src2 := PByte(Longint(Src) + (biBitCount * Col) div 8);
         {Copy data}
-        Byte(Dest^) := Byte(Dest^) or
+        Dest^ := Byte(Dest^) or
           (((Byte(Src2^) shr (StartBit[Header.BitDepth] - (biBitCount * Col)
           mod 8))) and (BitTable[biBitCount])) shl CurBit;
 
@@ -3784,13 +4061,13 @@ end;
 {Copy to encode interlaced grayscale images using 16 bits for each sample}
 
 procedure TChunkIDAT.EncodeInterlacedGrayscale16(const Pass: Byte;
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Src := pChar(Longint(Src) + Col);
+  Src := PByte(Longint(Src) + Col);
   repeat
     {Copy this row}
     pWord(Dest)^ := Byte(Src^); inc(Dest, 2);
@@ -3805,19 +4082,19 @@ end;
 {one byte for each sample}
 
 procedure TChunkIDAT.EncodeInterlacedRGBAlpha8(const Pass: Byte;
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Src := pChar(Longint(Src) + Col * 3);
-  Trans := pChar(Longint(Trans) + Col);
+  Src := PByte(Longint(Src) + Col * 3);
+  Trans := PByte(Longint(Trans) + Col);
   repeat
     {Copy this row}
-    Byte(Dest^) := Owner.InverseGamma[pByte(Longint(Src) + 2)^]; inc(Dest);
-    Byte(Dest^) := Owner.InverseGamma[pByte(Longint(Src) + 1)^]; inc(Dest);
-    Byte(Dest^) := Owner.InverseGamma[pByte(Longint(Src))^]; inc(Dest);
+    Dest^ := Owner.InverseGamma[pByte(Longint(Src) + 2)^]; inc(Dest);
+    Dest^ := Owner.InverseGamma[pByte(Longint(Src) + 1)^]; inc(Dest);
+    Dest^ := Owner.InverseGamma[pByte(Longint(Src))^]; inc(Dest);
     Dest^ := Trans^; inc(Dest);
 
     {Move to next column}
@@ -3831,14 +4108,14 @@ end;
 {two byte for each sample}
 
 procedure TChunkIDAT.EncodeInterlacedRGBAlpha16(const Pass: Byte;
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Src := pChar(Longint(Src) + Col * 3);
-  Trans := pChar(Longint(Trans) + Col);
+  Src := PByte(Longint(Src) + Col * 3);
+  Trans := PByte(Longint(Trans) + Col);
   repeat
     {Copy this row}
     pWord(Dest)^ := pByte(Longint(Src) + 2)^; inc(Dest, 2);
@@ -3857,14 +4134,14 @@ end;
 {using 1 byte for each sample}
 
 procedure TChunkIDAT.EncodeInterlacedGrayscaleAlpha8(const Pass: Byte;
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Src := pChar(Longint(Src) + Col);
-  Trans := pChar(Longint(Trans) + Col);
+  Src := PByte(Longint(Src) + Col);
+  Trans := PByte(Longint(Trans) + Col);
   repeat
     {Copy this row}
     Dest^ := Src^; inc(Dest);
@@ -3881,14 +4158,14 @@ end;
 {using 2 bytes for each sample}
 
 procedure TChunkIDAT.EncodeInterlacedGrayscaleAlpha16(const Pass: Byte;
-  Src, Dest, Trans: pChar);
+  Src, Dest, Trans: PByte);
 var
   Col: Integer;
 begin
   {Get first column and enter in loop}
   Col := ColumnStart[Pass];
-  Src := pChar(Longint(Src) + Col);
-  Trans := pChar(Longint(Trans) + Col);
+  Src := PByte(Longint(Src) + Col);
+  Trans := PByte(Longint(Trans) + Col);
   repeat
     {Copy this row}
     pWord(Dest)^ := pByte(Src)^; inc(Dest, 2);
@@ -3909,9 +4186,9 @@ var
   CurrentPass, Filter: Byte;
   PixelsThisRow: Integer;
   CurrentRow: Integer;
-  Trans, Data: pChar;
+  Trans, Data: PByte;
   CopyProc: procedure(const Pass: Byte;
-    Src, Dest, Trans: pChar) of object;
+    Src, Dest, Trans: PByte) of object;
 begin
   CopyProc := nil; {Initialize to avoid warnings}
   {Defines the method to copy the data to the buffer depending on}
@@ -4751,13 +5028,13 @@ end;
 
 {Characters for the header}
 const
-  PngHeader: array[0..7] of Char = (#137, #80, #78, #71, #13, #10, #26, #10);
+  PngHeader: array[0..7] of Byte = (137, 80, 78, 71, 13, 10, 26, 10);
 
 {Loads the image from a stream of data}
 
 procedure TPngObject.LoadFromStream(Stream: TStream);
 var
-  Header: array[0..7] of Char;
+  Header: array[0..7] of Byte;
   HasIDAT: Boolean;
 
   {Chunks reading}
@@ -4769,10 +5046,14 @@ begin
   ChunkCount := 0;
   ClearChunks();
   {Reads the header}
-  Stream.Read(Header[0], 8);
+  if not ReadStreamExact(Stream, Header[0], SizeOf(Header)) then
+  begin
+    RaiseError(EPNGUnexpectedEnd, EPNGUnexpectedEndText);
+    Exit;
+  end;
 
   {Test if the header matches}
-  if Header <> PngHeader then
+  if not CompareMem(@Header[0], @PngHeader[0], SizeOf(Header)) then
   begin
     RaiseError(EPNGInvalidFileHeader, EPNGInvalidFileHeaderText);
     Exit;
@@ -4792,7 +5073,7 @@ begin
     {also checks the Read method return, if it returns 0, it}
     {means that no bytes was readed, probably because it reached}
     {the end of the file}
-    if Stream.Read(ChunkLength, 4) = 0 then
+    if not ReadStreamExact(Stream, ChunkLength, SizeOf(ChunkLength)) then
     begin
       {In case it found the end of the file here}
       Chunks.Count := ChunkCount - 1;
@@ -4800,12 +5081,21 @@ begin
     end;
 
     ChunkLength := ByteSwap(ChunkLength);
+    if ChunkLength > High(Integer) then
+    begin
+      RaiseError(EPNGSizeExceeds, EPNGSizeExceedsText);
+      Exit;
+    end;
     {Reads chunk name}
-    Stream.Read(Chunkname, 4);
+    if not ReadStreamExact(Stream, ChunkName[0], SizeOf(ChunkName)) then
+    begin
+      RaiseError(EPNGUnexpectedEnd, EPNGUnexpectedEndText);
+      Exit;
+    end;
 
     {Here we check if the first chunk is the Header which is necessary}
     {to the file in order to be a valid Portable Network Graphics image}
-    if (ChunkCount = 1) and (ChunkName <> 'IHDR') then
+    if (ChunkCount = 1) and not ChunkNameEquals(ChunkName, 'IHDR') then
     begin
       Chunks.Count := ChunkCount - 1;
       RaiseError(EPNGIHDRNotFirst, EPNGIHDRNotFirstText);
@@ -4813,14 +5103,20 @@ begin
     end;
 
     {Has a previous IDAT}
-    if (HasIDAT and (ChunkName = 'IDAT')) or (ChunkName = 'cHRM') then
+    if (HasIDAT and ChunkNameEquals(ChunkName, 'IDAT')) or
+      ChunkNameEquals(ChunkName, 'cHRM') then
     begin
       dec(ChunkCount);
-      Stream.Seek(ChunkLength + 4, soFromCurrent);
+      if ChunkLength > Cardinal(High(Integer) - SizeOf(Cardinal)) then
+      begin
+        RaiseError(EPNGSizeExceeds, EPNGSizeExceedsText);
+        Exit;
+      end;
+      Stream.Seek(Integer(ChunkLength) + SizeOf(Cardinal), soFromCurrent);
       Continue;
     end;
     {Tell it has an IDAT chunk}
-    if ChunkName = 'IDAT' then HasIDAT := TRUE;
+    if ChunkNameEquals(ChunkName, 'IDAT') then HasIDAT := TRUE;
 
     {Creates object for this chunk}
     Chunks.SetItem(ChunkCount - 1, CreateClassChunk(Self, ChunkName));
@@ -4828,7 +5124,7 @@ begin
     {Check if the chunk is critical and unknown}
 {$IFDEF ErrorOnUnknownCritical}
     if (TChunk(Chunks.Item[ChunkCount - 1]).ClassType = TChunk) and
-      ((Byte(ChunkName[0]) and $20) = 0) and (ChunkName <> '') then
+      ((Byte(ChunkName[0]) and $20) = 0) and (Byte(ChunkName[0]) <> 0) then
     begin
       Chunks.Count := ChunkCount;
       RaiseError(EPNGUnknownCriticalChunk, EPNGUnknownCriticalChunkText);
@@ -4844,7 +5140,7 @@ begin
     end;
 
   {Terminates when it reaches the IEND chunk}
-  until (ChunkName = 'IEND');
+  until ChunkNameEquals(ChunkName, 'IEND');
 
   {Resize the list to the appropriate size}
   Chunks.Count := ChunkCount;
@@ -4915,10 +5211,11 @@ var
   j: Integer;
 begin
   {Reads the header}
-  Stream.Write(PNGHeader[0], 8);
+  WriteStreamOrRaise(Stream, PNGHeader[0], SizeOf(PNGHeader));
   {Write each chunk}
   for j := 0 to Chunks.Count - 1 do
-    Chunks.Item[j].SaveToStream(Stream)
+    if not Chunks.Item[j].SaveToStream(Stream) then
+      RaiseError(EPNGError, 'Could not save PNG chunk');
 end;
 
 {Prepares the Header chunk}

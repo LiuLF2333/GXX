@@ -5,7 +5,7 @@ interface
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, StdCtrls, Mask, RzEdit, RzBtnEdt, ParadoxDataSet, ParadoxConv,
-  ASGSQLite3, DB, FileCtrl, ADODB;
+  SQLite3DataBase, DB, FileCtrl, ADODB;
 
 type
   TFrmBDEToSqlite = class(TForm)
@@ -21,7 +21,7 @@ type
     procedure btnDestButtonClick(Sender: TObject);
   private
     { Private declarations }
-    procedure DateSetToSqlite(TableName: string; DataSet: TDataSet; SqliteDB: TASQLite3DB);
+    procedure DateSetToSqlite(TableName: string; DataSet: TDataSet; SqliteDB: TSQLite3Database);
     function GetFieldNameInGomArray(FieldName, TableName: string): string;
   public
     procedure Open(FileDir: string);
@@ -91,7 +91,7 @@ begin
 end;
 
 procedure TFrmBDEToSqlite.DateSetToSqlite(TableName: string; DataSet: TDataSet;
-  SqliteDB: TASQLite3DB);
+  SqliteDB: TSQLite3Database);
 var
   I: Integer;
   Field: TField;
@@ -139,7 +139,7 @@ begin
   S1 := Copy(S1, 1, Length(S1) - 1);
   S1 := 'CREATE TABLE "' + TableName + '" ( ' + S1 + ');';
 
-  SqliteDB.Exec('DROP TABLE IF EXISTS "' + TableName + '";'  + sLineBreak + S1);
+  SqliteDB.Execute('DROP TABLE IF EXISTS "' + TableName + '";'  + sLineBreak + S1);
 
   S2 := Copy(S2, 1, Length(S2) - 1);
   S3 := Copy(S3, 1, Length(S3) - 1);
@@ -160,7 +160,7 @@ begin
         Field := DataSet.Fields[I];
         if (Field.DataType = ftString) or (Field is TWideStringField) then
         begin
-          sm.OrderBindText(Field.AsString);
+          sm.OrderBindText(string(Field.AsString));
         end
         else
         if Field is TIntegerField then
@@ -186,7 +186,7 @@ procedure TFrmBDEToSqlite.FBtnbtn1Click(Sender: TObject);
 var
   FileDir, FileName: string;
   DataSetSrc: TParadoxDataSet;
-  Sqlite3DB: TASQLite3DB;
+  Sqlite3DB: TSQLite3Database;
   ADODataSet: TADODataSet;
   ADOConnection: TADOConnection;
 begin
@@ -223,14 +223,13 @@ begin
   FileDir := IncludeTrailingPathDelimiter(btnSrc.Text);
   CheckBox1.Enabled := False;
   FBtnbtn1.Enabled := False;
-  Sqlite3DB := TASQLite3DB.Create(nil);
+  Sqlite3DB := TSQLite3Database.Create;
   try
     Sqlite3DB.Database := btnDest.Text;
     Sqlite3DB.MustExist := False;
-    Sqlite3DB.CharacterEncoding := 'utf8';
     Sqlite3DB.Connected := True;
 
-    Sqlite3DB.Exec('PRAGMA synchronous = OFF;');
+    Sqlite3DB.Execute('PRAGMA synchronous = OFF;');
     if boACC then
     begin
       ADOConnection := TADOConnection.Create(nil);

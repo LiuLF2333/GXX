@@ -57,6 +57,9 @@ uses
 {$IFDEF VER310}           // Delphi XE10.1
   {$DEFINE XE}
 {$ENDIF}
+{$IFDEF VER370}           // RAD Studio 37
+  {$DEFINE XE}
+{$ENDIF}
 
 {$IFDEF VER300}           // Delphi XE10
   {$DEFINE XE}
@@ -962,7 +965,7 @@ begin
     PPxRecordHeader(Buffer)^.BookmarkFlag := bfCurrent; //  GJK
     // Находим позицию записи в файле
 
-    // 修正读取有问题  chongchong 2016-07-30
+    // ������ȡ������  chongchong 2016-07-30
     BlockIndex := FFileHeader.FirstBlock;
     TotalRecords := 0;
     RecordStart := 0;

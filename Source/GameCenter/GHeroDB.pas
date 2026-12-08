@@ -2,7 +2,7 @@ unit GHeroDB;
 
 interface
 uses
-  Windows, Messages, Classes, SysUtils, DBTables, DB, ActiveX;
+  Windows, Messages, Classes, SysUtils, Bde.DBTables, DB, ActiveX;
 type
   THeroDB = class
   private

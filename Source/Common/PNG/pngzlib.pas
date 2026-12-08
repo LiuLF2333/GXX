@@ -15,15 +15,15 @@ type
 
   // Internal structure.  Ignore.
   TZStreamRec = packed record
-    next_in: PChar;       // next input byte
+    next_in: PByte;       // next input byte
     avail_in: Integer;    // number of bytes available at next_in
     total_in: Integer;    // total nb of input bytes read so far
 
-    next_out: PChar;      // next output byte should be put here
+    next_out: PByte;      // next output byte should be put here
     avail_out: Integer;   // remaining free space at next_out
     total_out: Integer;   // total nb of bytes output so far
 
-    msg: PChar;           // last error message, NULL if no error
+    msg: PAnsiChar;       // last error message, NULL if no error
     internal: Pointer;    // not visible by applications
 
     zalloc: TAlloc;       // used to allocate the internal state
@@ -35,19 +35,19 @@ type
     reserved: Integer;    // reserved for future use
   end;
 
-function inflateInit_(var strm: TZStreamRec; version: PChar;
+function inflateInit_(var strm: TZStreamRec; version: PAnsiChar;
   recsize: Integer): Integer; forward;
 function inflate(var strm: TZStreamRec; flush: Integer): Integer; forward;
 function inflateEnd(var strm: TZStreamRec): Integer; forward;
-function deflateInit_(var strm: TZStreamRec; level: Integer; version: PChar;
+function deflateInit_(var strm: TZStreamRec; level: Integer; version: PAnsiChar;
   recsize: Integer): Integer; forward;
 function deflate(var strm: TZStreamRec; flush: Integer): Integer; forward;
 function deflateEnd(var strm: TZStreamRec): Integer; forward;
 
 const
-  zlib_version = '1.1.4';
+  zlib_version: PAnsiChar = '1.1.4';
 
-function adler32(adler: Integer; buf: PChar; len: Integer): Integer;
+function adler32(adler: Integer; buf: PByte; len: Integer): Integer;
 
 
 const
@@ -82,7 +82,7 @@ const
 
   Z_DEFLATED = 8;
 
-  _z_errmsg: array[0..9] of PChar = (
+  _z_errmsg: array[0..9] of PAnsiChar = (
     'need dictionary',      // Z_NEED_DICT      (2)
     'stream end',           // Z_STREAM_END     (1)
     '',                     // Z_OK             (0)
@@ -140,13 +140,13 @@ end;
 
 
 // deflate compresses data
-function deflateInit_(var strm: TZStreamRec; level: Integer; version: PChar;
+function deflateInit_(var strm: TZStreamRec; level: Integer; version: PAnsiChar;
   recsize: Integer): Integer; external;
 function deflate(var strm: TZStreamRec; flush: Integer): Integer; external;
 function deflateEnd(var strm: TZStreamRec): Integer; external;
 
 // inflate decompresses data
-function inflateInit_(var strm: TZStreamRec; version: PChar;
+function inflateInit_(var strm: TZStreamRec; version: PAnsiChar;
   recsize: Integer): Integer; external;
 function inflate(var strm: TZStreamRec; flush: Integer): Integer; external;
 function inflateEnd(var strm: TZStreamRec): Integer; external;

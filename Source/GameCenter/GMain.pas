@@ -6,7 +6,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
   Dialogs, ComCtrls, StdCtrls, INIFiles, ExtCtrls, DataBackUp,
   Spin, JSocket, RzSpnEdt, Mask, RzEdit, RzBtnEdt, ShlObj, ActiveX, ShellApi,
-  Common, DBTables, DB, ComObj, ADODB, RzPanel, RzRadGrp, StrUtils, Buttons,
+  Common, Bde.DBTables, DB, ComObj, ADODB, RzPanel, RzRadGrp, StrUtils, Buttons,
   RzButton, pngimage, SQLite3DataBase, MySQLDataBase, MySQLCli, MySQLWrap,
   uSqliteDB, SpinEditEx, MySqlCreateTableSql, DateUtils;
 
@@ -527,9 +527,9 @@ type
 
 
     procedure ProcessDBServerMsg(wIdent: Word; sData: string);
-    procedure ProcessLoginSrvMsg(wIdent: Word; sData: string);
-    procedure ProcessLoginSrvGetUserAccount(sData: string);
-    procedure ProcessLoginSrvChangeUserAccountStatus(sData: string);
+    procedure ProcessLoginSrvMsg(wIdent: Word; sData: AnsiString);
+    procedure ProcessLoginSrvGetUserAccount(sData: AnsiString);
+    procedure ProcessLoginSrvChangeUserAccountStatus(sData: AnsiString);
     procedure UserAccountEditMode(boChecked: Boolean);
     procedure ProcessLogServerMsg(wIdent: Word; sData: string);
 
@@ -3898,13 +3898,14 @@ end;
 
 procedure TfrmMain.MyMessage(var MsgData: TWmCopyData);
 var
-  sData: string;
+  sData: AnsiString;
   wIdent, wRecog: Word;
 begin
   wIdent := HiWord(MsgData.From);
   wRecog := LoWord(MsgData.From);
   //ProgramType:=TProgamType(LoWord(MsgData.From));
-  sData := StrPas(MsgData.CopyDataStruct^.lpData);
+  if not TryReadCopyDataAnsiMessage(MsgData.CopyDataStruct, sData) then
+    Exit;
   case TProgamType(wRecog) of                                                                       //
     tDBServer: ProcessDBServerMsg(wIdent, sData);
     tLoginSrv: ProcessLoginSrvMsg(wIdent, sData);
@@ -4172,7 +4173,7 @@ begin
   end;
 end;
 
-procedure TfrmMain.ProcessLoginSrvMsg(wIdent: Word; sData: string);
+procedure TfrmMain.ProcessLoginSrvMsg(wIdent: Word; sData: AnsiString);
 var
   nHandle: TWindowHandle;
 begin
@@ -4736,6 +4737,7 @@ end;
 procedure TfrmMain.ButtonSearchLoginAccountClick(Sender: TObject);
 var
   sAccount: string;
+  EncodedAccount: AnsiString;
 begin
   if LoginServer.btStartStatus <> 2 then
   begin
@@ -4747,6 +4749,12 @@ begin
   begin
     Application.MessageBox('帐号不能为空！！！', '错误信息', MB_OK + MB_ICONERROR);
     edtSearchLoginAccount.SetFocus;
+    Exit;
+  end;
+  if not TryEncodeCopyDataAnsiText(sAccount, EncodedAccount) or
+    (Length(EncodedAccount) > 14) then
+  begin
+    Application.MessageBox('帐号包含当前系统代码页无法表示的字符。', '错误信息', MB_OK + MB_ICONERROR);
     Exit;
   end;
   edtLoginAccount.Text := '';
@@ -4769,26 +4777,33 @@ begin
   SendProgramMsg(LoginServer.MainFormHandle, GS_USERACCOUNT, sAccount);
 end;
 
-procedure TfrmMain.ProcessLoginSrvGetUserAccount(sData: string);
+procedure TfrmMain.ProcessLoginSrvGetUserAccount(sData: AnsiString);
 var
   AccountInfo: TAccountInfo;
   DefMsg: TDefaultMessage;
-  sDefMsg: string;
+  sDefMsg: AnsiString;
 begin
   if Length(sData) < DEF_BLOCK_SIZE then Exit;
   sDefMsg := Copy(sData, 1, DEF_BLOCK_SIZE);
   sData := Copy(sData, DEF_BLOCK_SIZE + 1, Length(sData) - DEF_BLOCK_SIZE);
+  if not IsValidEncodedData(sDefMsg) then Exit;
   DefMsg := DecodeMessage(sDefMsg);
 
   case DefMsg.Ident of                                                                              //
     SG_USERACCOUNTNOTFOUND:
       begin
+        if (DefMsg.Recog <> -1) or (sData <> '') then Exit;
         Application.MessageBox('帐号未找到！！！', '提示信息', MB_OK + MB_ICONINFORMATION);
         Exit;
       end;
   else
     begin
-      DecodeString(sData, @AccountInfo, SizeOf(AccountInfo));
+      if (DefMsg.Ident <> 0) or (DefMsg.Recog <> 1) or
+        (Length(sData) <> GetEncodeSize(SizeOf(AccountInfo))) or
+        (not IsValidEncodedData(sData)) then Exit;
+      if DecodeString(sData, PAnsiChar(@AccountInfo), SizeOf(AccountInfo)) <>
+        SizeOf(AccountInfo) then Exit;
+      if not IsValidAccountInfo(AccountInfo) then Exit;
     end;
   end;
   edtLoginAccount.Text := AccountInfo.AccountName;
@@ -4840,6 +4855,12 @@ var
   AccountInfo: TAccountInfo;
   DefMsg: TDefaultMessage;
   sAccount, sPassword, sUserName, sSSNo, sPhone, sQuiz, sAnswer, sEMail, sQuiz2, sAnswer2, sBirthDay, sMobilePhone, sMemo, sMemo2: string;
+  EncodedValue: AnsiString;
+  function FitsAccountField(const Value: string; MaxBytes: Integer): Boolean;
+  begin
+    Result := TryEncodeCopyDataAnsiText(Value, EncodedValue) and
+      (Length(EncodedValue) <= MaxBytes);
+  end;
 begin
   sAccount := Trim(edtLoginAccount.Text);
   sPassword := Trim(edtLoginAccountPasswd.Text);
@@ -4867,6 +4888,24 @@ begin
     edtLoginAccountPasswd.SetFocus;
     Exit;
   end;
+  if not FitsAccountField(sAccount, 14) or
+    not FitsAccountField(sPassword, 10) or
+    not FitsAccountField(sUserName, 20) or
+    not FitsAccountField(sSSNo, 18) or
+    not FitsAccountField(sBirthDay, 10) or
+    not FitsAccountField(sQuiz, 20) or
+    not FitsAccountField(sAnswer, 12) or
+    not FitsAccountField(sQuiz2, 20) or
+    not FitsAccountField(sAnswer2, 12) or
+    not FitsAccountField(sPhone, 14) or
+    not FitsAccountField(sMobilePhone, 13) or
+    not FitsAccountField(sEMail, 40) or
+    not FitsAccountField(sMemo, 20) or
+    not FitsAccountField(sMemo2, 20) then
+  begin
+    Application.MessageBox('帐号资料超出 ANSI 代码页或记录字段的字节长度。', '错误信息', MB_OK + MB_ICONERROR);
+    Exit;
+  end;
   FillChar(AccountInfo, SizeOf(AccountInfo), 0);
 
   AccountInfo.AccountName := sAccount;
@@ -4883,21 +4922,41 @@ begin
   AccountInfo.MobilePhone := sMobilePhone;
   AccountInfo.Memo := sMemo;
   AccountInfo.L2Password:= sMemo2;
+  if (UnicodeString(AccountInfo.AccountName) <> sAccount) or
+    (UnicodeString(AccountInfo.Password) <> sPassword) or
+    (UnicodeString(AccountInfo.UserName) <> sUserName) or
+    (UnicodeString(AccountInfo.IDCard) <> sSSNo) or
+    (UnicodeString(AccountInfo.Phone) <> sPhone) or
+    (UnicodeString(AccountInfo.Questions1) <> sQuiz) or
+    (UnicodeString(AccountInfo.Answers1) <> sAnswer) or
+    (UnicodeString(AccountInfo.Mail) <> sEMail) or
+    (UnicodeString(AccountInfo.Questions2) <> sQuiz2) or
+    (UnicodeString(AccountInfo.Answers2) <> sAnswer2) or
+    (UnicodeString(AccountInfo.BirthDay) <> sBirthDay) or
+    (UnicodeString(AccountInfo.MobilePhone) <> sMobilePhone) or
+    (UnicodeString(AccountInfo.Memo) <> sMemo) or
+    (UnicodeString(AccountInfo.L2Password) <> sMemo2) then
+  begin
+    Application.MessageBox('帐号资料含有当前代码页无法表示或字段长度不足的内容。', '错误信息', MB_OK + MB_ICONERROR);
+    Exit;
+  end;
   DefMsg := MakeDefaultMsg(0, 0, 0, 0, 0);
   
   SendProgramMsg(LoginServer.MainFormHandle, GS_CHANGEACCOUNTINFO, EncodeMessage(DefMsg) + EncodeBuffer(@AccountInfo, SizeOf(AccountInfo)));
   ButtonLoginAccountOK.Enabled := False;
 end;
 
-procedure TfrmMain.ProcessLoginSrvChangeUserAccountStatus(sData: string);
+procedure TfrmMain.ProcessLoginSrvChangeUserAccountStatus(sData: AnsiString);
 var
   DefMsg: TDefaultMessage;
-  sDefMsg: string;
+  sDefMsg: AnsiString;
 begin
-  if Length(sData) < DEF_BLOCK_SIZE then Exit;
+  if Length(sData) <> DEF_BLOCK_SIZE then Exit;
   sDefMsg := Copy(sData, 1, DEF_BLOCK_SIZE);
-  sData := Copy(sData, DEF_BLOCK_SIZE + 1, Length(sData) - DEF_BLOCK_SIZE);
+  if not IsValidEncodedData(sDefMsg) then Exit;
   DefMsg := DecodeMessage(sDefMsg);
+  if (DefMsg.Ident <> 0) or
+    ((DefMsg.Recog <> -1) and (DefMsg.Recog <> 1) and (DefMsg.Recog <> 2)) then Exit;
   case DefMsg.Recog of                                                                              //
     -1: Application.MessageBox('指定的帐号不存在！！！', '提示信息', MB_OK + MB_ICONERROR);
     1: Application.MessageBox('帐号更新成功...', '提示信息', MB_OK + MB_ICONINFORMATION);

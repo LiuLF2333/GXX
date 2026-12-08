@@ -48,7 +48,7 @@ type
 procedure LoadConfig();
 function RunProgram(var ProgramInfo: TProgram; sHandle: string; dwWaitTime: LongWord; btDouble: Byte = 0): LongWord;
 function StopProgram(var ProgramInfo: TProgram; dwWaitTime: LongWord): Integer;
-procedure SendProgramMsg(DesForm: UINT64; wIdent: Word; sSendMsg: string); //HZQ //THandle --> Uint64
+procedure SendProgramMsg(DesForm: UINT64; wIdent: Word; const sSendMsg: string); //HZQ //THandle --> Uint64
 //function CheckHeroDB(): Boolean;
 //function CheckHeroDBTables(): Boolean;
 //procedure SaveHeroDBConfig(const Name, Path: string);
@@ -514,17 +514,12 @@ begin
   Sleep(dwWaitTime);
 end;
 
-procedure SendProgramMsg(DesForm: UINT64; wIdent: Word; sSendMsg: string);
+procedure SendProgramMsg(DesForm: UINT64; wIdent: Word; const sSendMsg: string);
 var
-  SendData: TCopyDataStruct;
   nParam: Integer;
 begin
   nParam := MakeLong(0, wIdent);
-  SendData.cbData := length(sSendMsg) + 1;
-  GetMem(SendData.lpData, SendData.cbData);
-  StrCopy(SendData.lpData, PChar(sSendMsg));
-  SendMessage(DesForm, WM_COPYDATA, nParam, Cardinal(@SendData));
-  FreeMem(SendData.lpData);
+  SendCopyDataTextMessage(NativeUInt(DesForm), NativeUInt(nParam), sSendMsg);
 end;
 
 initialization

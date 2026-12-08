@@ -4,35 +4,37 @@
     <ProjectGuid>{5383a7a0-d3a7-430b-95d4-0dc31f6df33e}</ProjectGuid>
     <MainSource>GameCenter.dpr</MainSource>
     <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Platform Condition=" '$(Platform)' == '' ">Win32</Platform>
     <DCC_DCCCompiler>DCC32</DCC_DCCCompiler>
+    <DCC_Namespace>Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;System;System.Win;Xml;Data;Datasnap;Web;Soap;Winapi;Data.Win;$(DCC_Namespace)</DCC_Namespace>
     <DCC_DependencyCheckOutputName>..\..\Release\GameCenter.exe</DCC_DependencyCheckOutputName>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|Win32' ">
     <Version>7.0</Version>
-    <DCC_DebugInformation>False</DCC_DebugInformation>
+    <DCC_DebugInformation>0</DCC_DebugInformation>
     <DCC_LocalDebugSymbols>False</DCC_LocalDebugSymbols>
     <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
     <DCC_ExeOutput>..\..\Release</DCC_ExeOutput>
     <DCC_DcuOutput>..\..\Build\GameCenter</DCC_DcuOutput>
     <DCC_ObjOutput>..\..\Build\GameCenter</DCC_ObjOutput>
     <DCC_HppOutput>..\..\Build\GameCenter</DCC_HppOutput>
-    <DCC_UnitSearchPath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\ASqlite3Components 200902A;..\..\Component\Mir2Ctrls\source</DCC_UnitSearchPath>
-    <DCC_ResourcePath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\ASqlite3Components 200902A;..\..\Component\Mir2Ctrls\source</DCC_ResourcePath>
-    <DCC_ObjPath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\ASqlite3Components 200902A;..\..\Component\Mir2Ctrls\source</DCC_ObjPath>
-    <DCC_IncludePath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\ASqlite3Components 200902A;..\..\Component\Mir2Ctrls\source</DCC_IncludePath>
+    <DCC_UnitSearchPath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\Raize Components 6.2.3\Source;..\..\Component\Mir2Ctrls\source;..\..\Component\KbmMemTable Professional v7.71\Source</DCC_UnitSearchPath>
+    <DCC_ResourcePath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\Raize Components 6.2.3\Source;..\..\Component\Mir2Ctrls\source</DCC_ResourcePath>
+    <DCC_ObjPath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\Raize Components 6.2.3\Source;..\..\Component\Mir2Ctrls\source</DCC_ObjPath>
+    <DCC_IncludePath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\Raize Components 6.2.3\Source;..\..\Component\Mir2Ctrls\source</DCC_IncludePath>
     <DCC_Define>RELEASE;MONPROCESSOPTIMIZE;LUA;NEWWD</DCC_Define>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|Win32' ">
     <Version>7.0</Version>
-    <DCC_ExeOutput>..\..\Release</DCC_ExeOutput>
-    <DCC_DcuOutput>..\..\Build\GameCenter</DCC_DcuOutput>
-    <DCC_ObjOutput>..\..\Build\GameCenter</DCC_ObjOutput>
-    <DCC_HppOutput>..\..\Build\GameCenter</DCC_HppOutput>
-    <DCC_UnitSearchPath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\..\Common;..\..\Common\Compress;..\Common;..\..\Component\JSocket;..\..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\ASqlite3Components 200902A</DCC_UnitSearchPath>
-    <DCC_ResourcePath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\..\Common;..\..\Common\Compress;..\Common;..\..\Component\JSocket;..\..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\ASqlite3Components 200902A</DCC_ResourcePath>
-    <DCC_ObjPath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\..\Common;..\..\Common\Compress;..\Common;..\..\Component\JSocket;..\..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\ASqlite3Components 200902A</DCC_ObjPath>
-    <DCC_IncludePath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\..\Common;..\..\Common\Compress;..\Common;..\..\Component\JSocket;..\..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\ASqlite3Components 200902A</DCC_IncludePath>
+    <DCC_ExeOutput>..\..\Build\GameCenter\Debug\EXE</DCC_ExeOutput>
+    <DCC_DependencyCheckOutputName>..\..\Build\GameCenter\Debug\EXE\GameCenter.exe</DCC_DependencyCheckOutputName>
+    <DCC_DcuOutput>..\..\Build\GameCenter\Debug\DCU</DCC_DcuOutput>
+    <DCC_ObjOutput>..\..\Build\GameCenter\Debug\OBJ</DCC_ObjOutput>
+    <DCC_HppOutput>..\..\Build\GameCenter\Debug\HPP</DCC_HppOutput>
+    <DCC_UnitSearchPath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\Raize Components 6.2.3\Source;..\..\Component\Mir2Ctrls\source;..\..\Component\KbmMemTable Professional v7.71\Source</DCC_UnitSearchPath>
+    <DCC_ResourcePath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\Raize Components 6.2.3\Source;..\..\Component\Mir2Ctrls\source</DCC_ResourcePath>
+    <DCC_ObjPath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\Raize Components 6.2.3\Source;..\..\Component\Mir2Ctrls\source</DCC_ObjPath>
+    <DCC_IncludePath>..\..\Component\VCLZip.Pro.v3.05.b1.FS.D7;..\Common\Compress;..\Common;..\..\Component\JSocket;..\Common\PNG;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\Raize Components 6.2.3\Source;..\..\Component\Mir2Ctrls\source</DCC_IncludePath>
     <DCC_Define>DEBUG;NewWD;lua;GDY</DCC_Define>
   </PropertyGroup>
   <ProjectExtensions>
@@ -44,7 +46,7 @@
       <Excluded_Packages Name="C:\Users\Public\Documents\RAD Studio\5.0\Bpl\Install.bpl">(untitled)</Excluded_Packages>
     </Excluded_Packages></Delphi.Personality></BorlandProject></BorlandProject>
   </ProjectExtensions>
-  <Import Project="$(MSBuildBinPath)\Borland.Delphi.Targets" />
+  <Import Project="$(BDS)\bin\CodeGear.Delphi.Targets" />
   <ItemGroup>
     <DelphiCompile Include="GameCenter.dpr">
       <MainSource>MainSource</MainSource>
