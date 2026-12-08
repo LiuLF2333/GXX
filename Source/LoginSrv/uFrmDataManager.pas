@@ -5,7 +5,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Classes, Graphics,
-  Controls, Forms, Dialogs, StdCtrls, DB, DBTables, Grids,
+  Controls, Forms, Dialogs, StdCtrls, DB, Bde.DBTables, Grids,
   Buttons, Grobal2, RoleDB, VirtualTrees, SqliteRoleDB;
 
 type

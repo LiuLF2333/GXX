@@ -84,6 +84,9 @@ type
     FAutoOrderIndex: Integer;
 
     procedure ShowError(AErrorCode: Integer);
+    function BindTextBytes(const Index: Integer; const Value: PAnsiChar;
+      const ValueLen: Integer): Boolean;
+    function BindOrderedTextBytes(const Value: PAnsiChar; const ValueLen: Integer): Boolean;
   public
     constructor Create;
     destructor Destroy; override;
@@ -108,6 +111,9 @@ type
     function BindBool(const Index: Integer; const Value: Boolean): Boolean; overload;
     function BindDouble(const Index: Integer; const Value: Double): Boolean; overload;
     function BindText(const Index: Integer; const Value: AnsiString): Boolean; overload;
+{$IF CompilerVersion >= 20}
+    function BindText(const Index: Integer; const Value: string): Boolean; overload;
+{$IFEND}
     function BindBolb(const Index: Integer; const Value: PAnsiChar; const ValueLen: Integer): Boolean; overload;
 
 
@@ -117,7 +123,12 @@ type
     function OrderBindInt64(const Value: Int64): Boolean;
     function OrderBindBool(const Value: Boolean): Boolean;
     function OrderBindDouble(const Value: Double): Boolean;
+{$IF CompilerVersion >= 20}
+    function OrderBindText(const Value: AnsiString): Boolean; overload;
+    function OrderBindText(const Value: string): Boolean; overload;
+{$ELSE}
     function OrderBindText(const Value: AnsiString): Boolean;
+{$IFEND}
     function OrderBindBolb(const Value: PAnsiChar; const ValueLen: Integer): Boolean;
 
     function BindNull(const ParamName: AnsiString): Boolean; overload;
@@ -126,6 +137,9 @@ type
     function BindBool(const ParamName: AnsiString; const Value: Boolean): Boolean; overload;
     function BindDouble(const ParamName: AnsiString; const Value: Double): Boolean; overload;
     function BindText(const ParamName: AnsiString; const Value: AnsiString): Boolean; overload;
+{$IF CompilerVersion >= 20}
+    function BindText(const ParamName: AnsiString; const Value: string): Boolean; overload;
+{$IFEND}
     function BindBolb(const ParamName: AnsiString; const Value: PAnsiChar; const ValueLen: Integer): Boolean; overload;
 
     function GetColumnCount: Integer;
@@ -211,7 +225,7 @@ end;
 procedure TSQLite3Database.SetConnected(const Value: Boolean);
 var
   nRet: Integer;
-  sFileName: AnsiString;
+  sFileName: RawByteString;
 begin
   if not Value then
   begin
@@ -316,7 +330,7 @@ end;
 function TSQLite3Database.Execute(const SQL: WideString): Boolean;
 var
   nRet: Integer;
-  S: AnsiString;
+  S: RawByteString;
 begin
   CheckDBHandle;
 
@@ -338,7 +352,7 @@ end;
 function TSQLite3Database.ExecSql(const SQL: WideString): Boolean;
 var
   nRet: Integer;
-  S: AnsiString;
+  S: RawByteString;
   Smt: psqlite3_stmt;
   PF: PByte;
 begin
@@ -483,7 +497,7 @@ function TSQLStatement.Prepare: Boolean;
 var
   PF: PByte;
   Ret: Integer;
-  S: AnsiString;
+  S: RawByteString;
 begin
   FAutoOrderIndex := 0;
   if Length(FSql) = 0 then
@@ -578,7 +592,7 @@ end;
 
 function TSQLStatement.ParamIndexByName(const ParamName: AnsiString): Integer;
 var
-  S: AnsiString;
+  S: RawByteString;
 begin
   Result := 0;
 
@@ -672,29 +686,45 @@ function TSQLStatement.BindText(const Index: Integer;
   const Value: AnsiString): Boolean;
 var
   S: AnsiString;
-  Ret: Integer;
+{$IF CompilerVersion >= 20}
+  Utf8Value: UTF8String;
+{$IFEND}
 begin
   Result := False;
   if (FOwnerDB <> nil) and (FHandle <> nil) then
   begin
-    if Length(Value) = 0 then
+    if FOwnerDB.FIsUTF8 then
     begin
-      Ret := SQLite3_Bind_Text(FHandle, Index, '', 0, SQLITE_TRANSIENT);
+{$IF CompilerVersion >= 20}
+      Utf8Value := AnsiToUtf8(Value);
+      Result := BindTextBytes(Index, PAnsiChar(Utf8Value), Length(Utf8Value));
+{$ELSE}
+      S := AnsiToUtf8(Value);
+      Result := BindTextBytes(Index, PAnsiChar(S), Length(S));
+{$IFEND}
     end
     else
     begin
-      if (FOwnerDB.FIsUtf8) then
-        S := AnsiToUtf8(Value)
-      else
-        S := Value;
-
-      Ret := SQLite3_Bind_Text(FHandle, Index, PAnsiChar(S), Length(S), SQLITE_TRANSIENT);
+      S := Value;
+      Result := BindTextBytes(Index, PAnsiChar(S), Length(S));
     end;
-
-    Result := Ret in [SQLITE_OK, SQLITE_DONE];
-    if not Result then ShowError(Ret);
   end;
 end;
+
+{$IF CompilerVersion >= 20}
+function TSQLStatement.BindText(const Index: Integer;
+  const Value: string): Boolean;
+var
+  Utf8Value: UTF8String;
+begin
+  Result := False;
+  if (FOwnerDB <> nil) and (FHandle <> nil) then
+  begin
+    Utf8Value := UTF8Encode(Value);
+    Result := BindTextBytes(Index, PAnsiChar(Utf8Value), Length(Utf8Value));
+  end;
+end;
+{$IFEND}
 
 function TSQLStatement.BindBolb(const Index: Integer;
   const Value: PAnsiChar; const ValueLen: Integer): Boolean;
@@ -782,34 +812,76 @@ begin
   end;
 end;
 
-function TSQLStatement.OrderBindText(const Value: AnsiString): Boolean;
+function TSQLStatement.BindTextBytes(const Index: Integer;
+  const Value: PAnsiChar; const ValueLen: Integer): Boolean;
 var
-  S: AnsiString;
   Ret: Integer;
 begin
   Result := False;
   if (FOwnerDB <> nil) and (FHandle <> nil) then
   begin
-    if Length(Value) = 0 then
-    begin
-      Inc(FAutoOrderIndex);
-      Ret := SQLite3_Bind_Text(FHandle, FAutoOrderIndex, '', 0, SQLITE_TRANSIENT);
-    end
+    if ValueLen = 0 then
+      Ret := SQLite3_Bind_Text(FHandle, Index, '', 0, SQLITE_TRANSIENT)
     else
-    begin
-      if (FOwnerDB.FIsUtf8) then
-        S := AnsiToUtf8(Value)
-      else
-        S := Value;
-
-      Inc(FAutoOrderIndex);
-      Ret := SQLite3_Bind_Text(FHandle, FAutoOrderIndex, PAnsiChar(S), Length(S), SQLITE_TRANSIENT);
-    end;
+      Ret := SQLite3_Bind_Text(FHandle, Index, Value, ValueLen, SQLITE_TRANSIENT);
 
     Result := Ret in [SQLITE_OK, SQLITE_DONE];
     if not Result then ShowError(Ret);
   end;
 end;
+
+function TSQLStatement.BindOrderedTextBytes(const Value: PAnsiChar;
+  const ValueLen: Integer): Boolean;
+begin
+  Result := False;
+  if (FOwnerDB <> nil) and (FHandle <> nil) then
+  begin
+    Inc(FAutoOrderIndex);
+    Result := BindTextBytes(FAutoOrderIndex, Value, ValueLen);
+  end;
+end;
+
+function TSQLStatement.OrderBindText(const Value: AnsiString): Boolean;
+var
+  S: AnsiString;
+{$IF CompilerVersion >= 20}
+  Utf8Value: UTF8String;
+{$IFEND}
+begin
+  Result := False;
+  if (FOwnerDB <> nil) and (FHandle <> nil) then
+  begin
+    if FOwnerDB.FIsUTF8 then
+    begin
+{$IF CompilerVersion >= 20}
+      Utf8Value := AnsiToUtf8(Value);
+      Result := BindOrderedTextBytes(PAnsiChar(Utf8Value), Length(Utf8Value));
+{$ELSE}
+      S := AnsiToUtf8(Value);
+      Result := BindOrderedTextBytes(PAnsiChar(S), Length(S));
+{$IFEND}
+    end
+    else
+    begin
+      S := Value;
+      Result := BindOrderedTextBytes(PAnsiChar(S), Length(S));
+    end;
+  end;
+end;
+
+{$IF CompilerVersion >= 20}
+function TSQLStatement.OrderBindText(const Value: string): Boolean;
+var
+  S: UTF8String;
+begin
+  Result := False;
+  if (FOwnerDB <> nil) and (FHandle <> nil) then
+  begin
+    S := UTF8Encode(Value);
+    Result := BindOrderedTextBytes(PAnsiChar(S), Length(S));
+  end;
+end;
+{$IFEND}
 
 function TSQLStatement.OrderBindBolb(const Value: PAnsiChar; const ValueLen: Integer): Boolean;
 var
@@ -900,29 +972,49 @@ function TSQLStatement.BindText(const ParamName,
   Value: AnsiString): Boolean;
 var
   S: AnsiString;
-  Ret: Integer;
+{$IF CompilerVersion >= 20}
+  Utf8Value: UTF8String;
+{$IFEND}
 begin
   Result := False;
   if (FOwnerDB <> nil) and (FHandle <> nil) then
   begin
-    if Length(Value) = 0 then
+    if FOwnerDB.FIsUTF8 then
     begin
-      Ret := SQLite3_Bind_Text(FHandle, ParamIndexByName(ParamName), '', 0, SQLITE_TRANSIENT);
+{$IF CompilerVersion >= 20}
+      Utf8Value := AnsiToUtf8(Value);
+      Result := BindTextBytes(ParamIndexByName(ParamName),
+        PAnsiChar(Utf8Value), Length(Utf8Value));
+{$ELSE}
+      S := AnsiToUtf8(Value);
+      Result := BindTextBytes(ParamIndexByName(ParamName),
+        PAnsiChar(S), Length(S));
+{$IFEND}
     end
     else
     begin
-      if (FOwnerDB.FIsUtf8) then
-        S := AnsiToUtf8(Value)
-      else
-        S := Value;
-
-      Ret := SQLite3_Bind_Text(FHandle, ParamIndexByName(ParamName), PAnsiChar(S), Length(S), SQLITE_TRANSIENT);
+      S := Value;
+      Result := BindTextBytes(ParamIndexByName(ParamName), PAnsiChar(S),
+        Length(S));
     end;
-
-    Result := Ret in [SQLITE_OK, SQLITE_DONE];
-    if not Result then ShowError(Ret);
   end;
 end;
+
+{$IF CompilerVersion >= 20}
+function TSQLStatement.BindText(const ParamName: AnsiString;
+  const Value: string): Boolean;
+var
+  Utf8Value: UTF8String;
+begin
+  Result := False;
+  if (FOwnerDB <> nil) and (FHandle <> nil) then
+  begin
+    Utf8Value := UTF8Encode(Value);
+    Result := BindTextBytes(ParamIndexByName(ParamName),
+      PAnsiChar(Utf8Value), Length(Utf8Value));
+  end;
+end;
+{$IFEND}
 
 function TSQLStatement.BindBolb(const ParamName: AnsiString;
   const Value: PAnsiChar; const ValueLen: Integer): Boolean;

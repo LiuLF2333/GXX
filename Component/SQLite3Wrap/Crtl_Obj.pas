@@ -47,7 +47,10 @@ interface
 
 {$ALIGN ON}
 {$MINENUMSIZE 4}
+{$IFNDEF VER370}
 {$WEAKPACKAGEUNIT}
+{$ENDIF}
+
 
 uses Windows;
 

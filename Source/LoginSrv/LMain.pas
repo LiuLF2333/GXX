@@ -84,8 +84,8 @@ type
     FIsEmbeddedGameCenter: Boolean;
     ParseList: TThreadParseList; //0x350
 
-    procedure GameCenterGetUserAccount(sData: string);
-    procedure GameCenterChangeAccountInfo(sData: string);
+    procedure GameCenterGetUserAccount(sData: AnsiString);
+    procedure GameCenterChangeAccountInfo(sData: AnsiString);
     procedure OpenRouteConfig();
     procedure SendControlMsg(Socket: TCustomWinSocket; dwCmd: LongWord; Buf: PChar; BufLen: Integer);
     { Private declarations }
@@ -1667,7 +1667,7 @@ begin
 //      end;
 //    end;
 
-    AccountInfo.LoginIP := inet_addr(pchar(User.sUserIPaddr));
+    AccountInfo.LoginIP := inet_addr(PAnsiChar(AnsiString(User.sUserIPaddr)));
     if Length(User.sLoginMAC) > 0 then
     begin
       AccountInfo.LoginMac := User.sLoginMAC;
@@ -3274,7 +3274,7 @@ begin
           begin
             if (g_Config.boChangedIPCheckL2) then
             begin
-              if (ReadUserIP <> 0) and (inet_addr(pchar(UserInfo.sUserIPaddr)) <> ReadUserIP) then
+              if (ReadUserIP <> 0) and (inet_addr(PAnsiChar(AnsiString(UserInfo.sUserIPaddr))) <> ReadUserIP) then
               begin
                 DefMsg := MakeDefaultMsg(SM_CHECKL2PASSWORD, 0, 0, 0, 0);
                 SendGateMsg(UserInfo.Socket, UserInfo.sSockIndex, EncodeMessage(DefMsg));
@@ -3298,7 +3298,7 @@ begin
         end;
       end;
 
-      AccountInfo.LoginIP := inet_addr(pchar(UserInfo.sUserIPaddr));
+      AccountInfo.LoginIP := inet_addr(PAnsiChar(AnsiString(UserInfo.sUserIPaddr)));
       if Length(UserInfo.sLoginMAC) > 0 then
       begin
         AccountInfo.LoginMac := UserInfo.sLoginMAC;
@@ -4322,7 +4322,7 @@ begin
       AccountInfo.ErrorCount := 0;
       AccountInfo.LastActionTick := GetTickCount - 70000;
       AccountInfo.L2Password := UserInfo.sL2Password; // update...
-      AccountInfo.LoginIP := inet_addr(pchar(UserInfo.sUserIPaddr));
+      AccountInfo.LoginIP := inet_addr(PAnsiChar(AnsiString(UserInfo.sUserIPaddr)));
 
       if Length(UserInfo.sLoginMAC) > 0 then
       begin
@@ -4409,7 +4409,7 @@ begin
   if SameText(AccountInfo.L2Password, DecodeString(sData)) then
   begin
     AccountInfo.ErrorCount := 0;
-    AccountInfo.LoginIP := inet_addr(pchar(UserInfo.sUserIPaddr));
+    AccountInfo.LoginIP := inet_addr(PAnsiChar(AnsiString(UserInfo.sUserIPaddr)));
     if Length(UserInfo.sLoginMAC) > 0 then
     begin
       Move(UserInfo.sLoginMAC[1], AccountInfo.LoginMac[1], Length(UserInfo.sLoginMAC));
@@ -4683,14 +4683,16 @@ end;
 
 procedure TFrmMain.MyMessage(var MsgData: TWmCopyData);
 var
-  sData: string;
+  sData: AnsiString;
   wIdent: Word;
 begin
   wIdent := HiWord(MsgData.From);
-  sData := StrPas(MsgData.CopyDataStruct^.lpData);
+  if not TryReadCopyDataAnsiMessage(MsgData.CopyDataStruct, sData) then
+    Exit;
   case wIdent of //
     GS_QUIT:
       begin
+        if sData <> '' then Exit;
         g_Config.boRemoteClose := True;
         Close();
       end;
@@ -4707,11 +4709,13 @@ begin
   end;
 end;
 
-procedure TFrmMain.GameCenterGetUserAccount(sData: string);
+procedure TFrmMain.GameCenterGetUserAccount(sData: AnsiString);
 var
   AccountInfo: TAccountInfo;
   DefMsg: TDefaultMessage;
 begin
+  if (Length(sData) = 0) or (Length(sData) > 14) then
+    Exit;
   if g_AccountDB.GetAccount(sData, AccountInfo) then
   begin
     DefMsg := MakeDefaultMsg(0, 1, 0, 0, 0);
@@ -4724,20 +4728,25 @@ begin
   end;
 end;
 
-procedure TFrmMain.GameCenterChangeAccountInfo(sData: string);
+procedure TFrmMain.GameCenterChangeAccountInfo(sData: AnsiString);
 var
   NewRecord, AccountInfo: TAccountInfo;
   DefMsg: TDefaultMessage;
-  sDefMsg: string;
+  sDefMsg: AnsiString;
   nCode: integer;
 begin
-  if Length(sData) < DEF_BLOCK_SIZE then
+  if Length(sData) <> DEF_BLOCK_SIZE + GetEncodeSize(SizeOf(NewRecord)) then
     Exit;
   sDefMsg := Copy(sData, 1, DEF_BLOCK_SIZE);
   sData := Copy(sData, DEF_BLOCK_SIZE + 1, Length(sData) - DEF_BLOCK_SIZE);
 
+  if (not IsValidEncodedData(sDefMsg)) or
+    (not IsValidEncodedData(sData)) then Exit;
   DefMsg := DecodeMessage(sDefMsg);
-  DecodeString(sData, @NewRecord, SizeOf(NewRecord));
+  if (DefMsg.Ident <> 0) or (DefMsg.Recog <> 0) then Exit;
+  if DecodeString(sData, PAnsiChar(@NewRecord), SizeOf(NewRecord)) <>
+    SizeOf(NewRecord) then Exit;
+  if not IsValidAccountInfo(NewRecord) then Exit;
   nCode := -1;
 
   if g_AccountDB.GetAccount(NewRecord.AccountName, AccountInfo) then

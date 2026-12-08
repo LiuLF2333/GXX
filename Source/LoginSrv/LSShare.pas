@@ -257,7 +257,7 @@ procedure SaveGateConfig();
 function GetGatePublicAddr(sGateIP: string): string;
 function GenSpaceString(sStr: string; nSpaceCOunt: Integer): string;
 procedure MainOutMessage(sMsg: string);
-procedure SendGameCenterMsg(wIdent: Word; sSendMsg: string);
+procedure SendGameCenterMsg(wIdent: Word; const sSendMsg: AnsiString);
 
 function CheckValidMac(S: string): Boolean;
 function MacToHex(MacID: TMacID): string;
@@ -573,17 +573,13 @@ begin
   end;
 end;
 
-procedure SendGameCenterMsg(wIdent: Word; sSendMsg: string);
+procedure SendGameCenterMsg(wIdent: Word; const sSendMsg: AnsiString);
 var
-  SendData: TCopyDataStruct;
   nParam: Integer;
 begin
   nParam := MakeLong(Word(tLoginSrv), wIdent);
-  SendData.cbData := Length(sSendMsg) + 1;
-  GetMem(SendData.lpData, SendData.cbData);
-  StrCopy(SendData.lpData, PChar(sSendMsg));
-  SendMessage(g_dwGameCenterHandle, WM_COPYDATA, nParam, Cardinal(@SendData));
-  FreeMem(SendData.lpData);
+  SendCopyDataAnsiMessage(NativeUInt(g_dwGameCenterHandle),
+    NativeUInt(nParam), sSendMsg);
 end;
 
 function tick_diff(tick_start, tick_end: Cardinal): Cardinal;

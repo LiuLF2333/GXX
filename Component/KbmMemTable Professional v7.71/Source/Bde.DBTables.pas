@@ -73,7 +73,7 @@ const
     fldZSTRING, fldBLOB, fldDATETIME, fldINT32, // 38..41
     fldUINT32, fldUNKNOWN, fldUNKNOWN, fldFLOATIEEE, // 42..45
     fldUNKNOWN {ftConnection}, fldUNKNOWN {ftParams}, fldUNKNOWN {ftStream}, //46..48
-    fldUNKNOWN {ftTimeStampOffset}, fldUNKNOWN {ftObject}, fldUNKNOWN {ftSingle}); // 49..51
+    fldUNKNOWN {ftTimeStampOffset}, fldUNKNOWN {ftObject}, fldUNKNOWN {ftSingle}, fldUNKNOWN {ftLargeUint}); // 49..52
 
   FldSubTypeMap: array[TFieldType] of Word = (
     0, 0, 0, 0, 0, 0, 0, fldstMONEY, 0, 0, 0, 0, 0, 0, fldstAUTOINC, // 0..14
@@ -81,7 +81,7 @@ const
     fldstDBSOLEOBJ, fldstTYPEDBINARY, 0, fldstFIXED, fldstUNICODE, // 20..24
     0, 0, 0, 0, 0, fldstHBINARY, fldstHMEMO, 0, 0, 0, 0, 0, 0, // 25..37
     fldstFIXED, fldstMEMO, 0, 0, // 38..41
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0); // 42..51
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0); // 42..52
 
   DataTypeMap: array[0..MAXLOGFLDTYPES - 1] of TFieldType = (
     ftUnknown, ftString, ftDate, ftBlob, ftBoolean, ftSmallint,

@@ -1,38 +1,40 @@
-﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <ProjectGuid>{087be856-5e7d-4913-a290-9fa7201ab825}</ProjectGuid>
     <MainSource>LoginSrv.dpr</MainSource>
     <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Platform Condition=" '$(Platform)' == '' ">Win32</Platform>
     <DCC_DCCCompiler>DCC32</DCC_DCCCompiler>
+    <DCC_Namespace>Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;System;System.Win;Xml;Data;Datasnap;Web;Soap;Winapi;Data.Win;$(DCC_Namespace)</DCC_Namespace>
     <DCC_DependencyCheckOutputName>..\..\Release\LoginSrv\LoginSrv.exe</DCC_DependencyCheckOutputName>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|Win32' ">
     <Version>7.0</Version>
-    <DCC_DebugInformation>False</DCC_DebugInformation>
+    <DCC_DebugInformation>0</DCC_DebugInformation>
     <DCC_LocalDebugSymbols>False</DCC_LocalDebugSymbols>
     <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
     <DCC_ExeOutput>..\..\Release\LoginSrv</DCC_ExeOutput>
     <DCC_DcuOutput>..\..\Build\LoginSrv</DCC_DcuOutput>
     <DCC_ObjOutput>..\..\Build\LoginSrv</DCC_ObjOutput>
     <DCC_HppOutput>..\..\Build\LoginSrv</DCC_HppOutput>
-    <DCC_UnitSearchPath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_UnitSearchPath>
-    <DCC_ResourcePath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ResourcePath>
-    <DCC_ObjPath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ObjPath>
-    <DCC_IncludePath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_IncludePath>
-    <DCC_Define>RELEASE</DCC_Define>
+    <DCC_UnitSearchPath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\run;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\common;..\..\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include;..\..\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows</DCC_UnitSearchPath>
+    <DCC_ResourcePath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\run;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ResourcePath>
+    <DCC_ObjPath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\run;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ObjPath>
+    <DCC_IncludePath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\run;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\common;..\..\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include</DCC_IncludePath>
+    <DCC_Define>RELEASE;COMPILER5_UP</DCC_Define>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|Win32' ">
     <Version>7.0</Version>
-    <DCC_ExeOutput>..\..\Release\LoginSrv</DCC_ExeOutput>
-    <DCC_DcuOutput>..\..\Build\LoginSrv</DCC_DcuOutput>
-    <DCC_ObjOutput>..\..\Build\LoginSrv</DCC_ObjOutput>
-    <DCC_HppOutput>..\..\Build\LoginSrv</DCC_HppOutput>
-    <DCC_UnitSearchPath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_UnitSearchPath>
-    <DCC_ResourcePath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ResourcePath>
-    <DCC_ObjPath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ObjPath>
-    <DCC_IncludePath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_IncludePath>
-    <DCC_Define>DEBUG</DCC_Define>
+    <DCC_ExeOutput>..\..\Build\LoginSrv\Debug\EXE</DCC_ExeOutput>
+    <DCC_DependencyCheckOutputName>..\..\Build\LoginSrv\Debug\EXE\LoginSrv.exe</DCC_DependencyCheckOutputName>
+    <DCC_DcuOutput>..\..\Build\LoginSrv\Debug\DCU</DCC_DcuOutput>
+    <DCC_ObjOutput>..\..\Build\LoginSrv\Debug\OBJ</DCC_ObjOutput>
+    <DCC_HppOutput>..\..\Build\LoginSrv\Debug\HPP</DCC_HppOutput>
+    <DCC_UnitSearchPath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\run;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\JVCL349CompleteJCL27-Build5676\jcl\source\common;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\common;..\..\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include;..\..\Component\JVCL349CompleteJCL27-Build5676\jcl\source\windows</DCC_UnitSearchPath>
+    <DCC_ResourcePath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\run;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ResourcePath>
+    <DCC_ObjPath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\run;..\..\Component\VirtualTreeViewV5.5.3\Source</DCC_ObjPath>
+    <DCC_IncludePath>..\Common;..\Common\Compress;..\..\Component\JSocket;..\..\Component\GDI+Plus\pas;..\..\Component\SQLite3Wrap;..\..\Component\MySqlWrap;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\run;..\..\Component\VirtualTreeViewV5.5.3\Source;..\..\Component\JVCL349CompleteJCL27-Build5676\jvcl\common;..\..\Component\JVCL349CompleteJCL27-Build5676\jcl\source\include</DCC_IncludePath>
+    <DCC_Define>DEBUG;COMPILER5_UP</DCC_Define>
   </PropertyGroup>
   <ProjectExtensions>
     <Borland.Personality>Delphi.Personality</Borland.Personality>
@@ -40,7 +42,7 @@
     <BorlandProject>
 <BorlandProject><Delphi.Personality><Parameters><Parameters Name="UseLauncher">False</Parameters><Parameters Name="LoadAllSymbols">True</Parameters><Parameters Name="LoadUnspecifiedSymbols">False</Parameters></Parameters><VersionInfo><VersionInfo Name="IncludeVerInfo">True</VersionInfo><VersionInfo Name="AutoIncBuild">False</VersionInfo><VersionInfo Name="MajorVer">1</VersionInfo><VersionInfo Name="MinorVer">0</VersionInfo><VersionInfo Name="Release">0</VersionInfo><VersionInfo Name="Build">0</VersionInfo><VersionInfo Name="Debug">False</VersionInfo><VersionInfo Name="PreRelease">False</VersionInfo><VersionInfo Name="Special">False</VersionInfo><VersionInfo Name="Private">False</VersionInfo><VersionInfo Name="DLL">False</VersionInfo><VersionInfo Name="Locale">1033</VersionInfo><VersionInfo Name="CodePage">1252</VersionInfo></VersionInfo><VersionInfoKeys><VersionInfoKeys Name="CompanyName"></VersionInfoKeys><VersionInfoKeys Name="FileDescription">LoginSrv</VersionInfoKeys><VersionInfoKeys Name="FileVersion">1.0.0.0</VersionInfoKeys><VersionInfoKeys Name="InternalName"></VersionInfoKeys><VersionInfoKeys Name="LegalCopyright"></VersionInfoKeys><VersionInfoKeys Name="LegalTrademarks"></VersionInfoKeys><VersionInfoKeys Name="OriginalFilename"></VersionInfoKeys><VersionInfoKeys Name="ProductName">LoginSrv</VersionInfoKeys><VersionInfoKeys Name="ProductVersion">1.0.0.0</VersionInfoKeys><VersionInfoKeys Name="Comments"></VersionInfoKeys><VersionInfoKeys Name="LastCompiledTime">2013-05-27 20:23:54</VersionInfoKeys><VersionInfoKeys Name="ProgramID">com.embarcadero.LoginSrv</VersionInfoKeys></VersionInfoKeys><Source><Source Name="MainSource">LoginSrv.dpr</Source></Source></Delphi.Personality></BorlandProject></BorlandProject>
   </ProjectExtensions>
-  <Import Project="$(MSBuildBinPath)\Borland.Delphi.Targets" />
+  <Import Project="$(BDS)\bin\CodeGear.Delphi.Targets" />
   <ItemGroup>
     <DelphiCompile Include="LoginSrv.dpr">
       <MainSource>MainSource</MainSource>
