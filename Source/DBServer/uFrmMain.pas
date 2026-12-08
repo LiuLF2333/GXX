@@ -287,7 +287,7 @@ procedure TFrmMain.ServerSocketClientRead(Sender: TObject;
   Socket: TCustomWinSocket);
 var
   nMsgLen: Integer;
-  RecvBuffer: array[0..DATA_BUFSIZE * 2 - 1] of Char;
+  RecvBuffer: array[0..DATA_BUFSIZE * 2 - 1] of AnsiChar;
 begin
   while (True) do
   begin
@@ -870,16 +870,18 @@ end;
 
 procedure TFrmMain.MyMessage(var MsgData: TWmCopyData);
 var
-  sData: string;
+  sData: AnsiString;
   //ProgramType: TProgamType;
   wIdent: Word;
 begin
   wIdent := HiWord(MsgData.From);
-  sData := StrPas(MsgData.CopyDataStruct^.lpData);
+  if not TryReadCopyDataAnsiMessage(MsgData.CopyDataStruct, sData) then
+    Exit;
 
   case wIdent of
     GS_QUIT:
       begin
+        if sData <> '' then Exit;
         //StopService();
         g_boRemoteClose := True;
         Close();

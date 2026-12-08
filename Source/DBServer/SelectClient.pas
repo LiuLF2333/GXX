@@ -87,7 +87,7 @@ type
     constructor Create(Socket: TSocket; ServerWinSocket: TServerWinSocket);
 {$IFEND}
     destructor Destroy; override;
-    procedure ExecGateBuffers(Buffer: PChar; BufLen: Integer); overload;
+    procedure ExecGateBuffers(Buffer: PAnsiChar; BufLen: Integer); overload;
     procedure ExecGateBuffers(Buffer: string); overload;
     procedure SendKeepAlivePacket();
     procedure SendKickUser(SocketHandle: string; nKickType: Integer);
@@ -312,7 +312,7 @@ end;
 procedure TSelectClient.ClientExecute;
 var
   nMsgLen: Integer;
-  RecvBuffer: array[0..DATA_BUFSIZE - 1] of Char;
+  RecvBuffer: array[0..DATA_BUFSIZE - 1] of AnsiChar;
   SocketStream: TWinSocketStream;
 begin
   while (not Terminated) and ClientSocket.Connected and (not Application.Terminated) do
@@ -327,7 +327,7 @@ begin
             nMsgLen := SocketStream.Read(RecvBuffer, SizeOf(RecvBuffer));
             if nMsgLen > 0 then
             begin
-              ExecGateBuffers(@RecvBuffer, nMsgLen)
+              ExecGateBuffers(PAnsiChar(@RecvBuffer[0]), nMsgLen)
             end
             else
             begin
@@ -537,8 +537,9 @@ begin
   end;
 end;
 
-procedure TSelectClient.ExecGateBuffers(Buffer: PChar; BufLen: Integer);
+procedure TSelectClient.ExecGateBuffers(Buffer: PAnsiChar; BufLen: Integer);
 var
+  ReceivedBytes: RawByteString;
   sReceiveText: string;
   s0C: string;
   s10: string;
@@ -548,8 +549,11 @@ var
   nCount: Integer;
 begin
   nCount := 0;
-  SetLength(sReceiveText, BufLen);
-  Move(Buffer^, sReceiveText[1], BufLen);
+  if (Buffer = nil) or (BufLen <= 0) then Exit;
+  SetLength(ReceivedBytes, BufLen);
+  Move(Buffer^, ReceivedBytes[1], BufLen);
+  SetCodePage(ReceivedBytes, 936, False);
+  if not TryDecodeCP936Bytes(ReceivedBytes, sReceiveText) then Exit;
   m_sReceiveText := m_sReceiveText + sReceiveText;
   //MainOutMessage('m_sReceiveText:'+m_sReceiveText);
   while (True) do
@@ -903,9 +907,9 @@ end;
 procedure TSelectClient.NewChr(sData: string; UserInfo: pTUserInfo);
 var
   Data, sAccount, sChrName, sHair, sJob, sSex: string;
+  DecodedBytes, sChrNameBytes: RawByteString;
   nCode: Integer;
 
-  I: Integer;
   DefMsg: TDefaultMessage;
 
   nHumanCount: Integer;
@@ -919,7 +923,9 @@ begin
 
   nCode := -1;
 
-  Data := DecodeString(sData);
+  DecodedBytes := DecodeString(sData);
+  SetCodePage(DecodedBytes, 936, False);
+  Data := UnicodeString(DecodedBytes);
   Data := GetValidStr3(Data, sAccount, ['/']);
   Data := GetValidStr3(Data, sChrName, ['/']);
   Data := GetValidStr3(Data, sHair, ['/']);
@@ -929,13 +935,10 @@ begin
 
   if Trim(Data) <> '' then nCode := 0;
 
-  if Length(sChrName) < MIN_CHAR_NAME_LEN then nCode := 0;
+  if not TryEncodeCP936Text(sChrName, sChrNameBytes) then nCode := 0;
+  if Length(sChrNameBytes) < MIN_CHAR_NAME_LEN then nCode := 0;
   if not CheckDenyChrName(sChrName) then nCode := 2;
-  if not CheckChrName(sChrName) then nCode := 0;
-  for I := Length(sChrName) downto 1 do
-  begin
-    if (not (sChrName[I] in TextChars)) then Delete(sChrName, I, 1);
-  end;
+  if not CheckChrNameBytes(sChrNameBytes) then nCode := 0;
 
   if CheckFilterNewHumanChrName(sChrName) then nCode := 8;                                        //2;
 
@@ -954,7 +957,7 @@ begin
     nCode := 7;
 
 
-  if  (nCode = -1) and (Length(sChrName) > MAX_CHAR_NAME_LEN) then
+  if  (nCode = -1) and (Length(sChrNameBytes) > MAX_CHAR_NAME_LEN) then
   begin
     nCode := 0;
   end;

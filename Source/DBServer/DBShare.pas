@@ -77,7 +77,11 @@ function CheckServerIP(sIP: string): Boolean;
 function GetGateID(sIPaddr: string): Integer;
 function GetCodeMsgSize(X: Double): Integer;
 function CheckChrName(sChrName: string): Boolean;
-function CheckSpecialChar(sChrName: WideString): Boolean;
+function TryEncodeCP936Text(const sText: string; out sBytes: RawByteString): Boolean;
+function TryDecodeCP936Bytes(const sBytes: RawByteString; out sText: string): Boolean;
+function TryGetCP936ShortString(const Value; Capacity: Integer; out sBytes: RawByteString; out sText: string): Boolean;
+function TrySetCP936ShortString(var Value; Capacity: Integer; const sBytes: RawByteString): Boolean;
+function CheckChrNameBytes(const sChrName: RawByteString): Boolean;function CheckSpecialChar(sChrName: WideString): Boolean;
 
 procedure MainOutMessage(sMsg: string);
 procedure SendGameCenterMsg(wIdent: Word; sSendMsg: string);
@@ -1201,53 +1205,169 @@ begin
   end;
 end;
 
-function CheckChrName(sChrName: string): Boolean;
+function TryEncodeCP936Text(const sText: string; out sBytes: RawByteString): Boolean;
+var
+  ByteCount: Integer;
+  DefaultChar: AnsiChar;
+  UsedDefaultChar: BOOL;
+begin
+  sBytes := '';
+  if sText = '' then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  DefaultChar := '?';
+  UsedDefaultChar := False;
+  ByteCount := WideCharToMultiByte(936, WC_NO_BEST_FIT_CHARS,
+    PWideChar(sText), Length(sText), nil, 0, @DefaultChar, @UsedDefaultChar);
+  if (ByteCount <= 0) or UsedDefaultChar then
+  begin
+    Result := False;
+    Exit;
+  end;
+
+  SetLength(sBytes, ByteCount);
+  UsedDefaultChar := False;
+  if WideCharToMultiByte(936, WC_NO_BEST_FIT_CHARS, PWideChar(sText),
+    Length(sText), PAnsiChar(sBytes), ByteCount, @DefaultChar,
+    @UsedDefaultChar) <> ByteCount then
+  begin
+    sBytes := '';
+    Result := False;
+    Exit;
+  end;
+
+  Result := not UsedDefaultChar;
+  if Result then
+    SetCodePage(sBytes, 936, False)
+  else
+    sBytes := '';
+end;
+
+function TryDecodeCP936Bytes(const sBytes: RawByteString; out sText: string): Boolean;
+var
+  CharCount: Integer;
+  RoundTripBytes: RawByteString;
+begin
+  sText := '';
+  if sBytes = '' then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  CharCount := MultiByteToWideChar(936, 0,
+    PAnsiChar(sBytes), Length(sBytes), nil, 0);
+  if CharCount <= 0 then
+  begin
+    Result := False;
+    Exit;
+  end;
+
+  SetLength(sText, CharCount);
+  if MultiByteToWideChar(936, 0, PAnsiChar(sBytes),
+    Length(sBytes), PWideChar(sText), CharCount) <> CharCount then
+  begin
+    sText := '';
+    Result := False;
+    Exit;
+  end;
+
+  Result := TryEncodeCP936Text(sText, RoundTripBytes) and
+    (Length(RoundTripBytes) = Length(sBytes));
+  if Result then
+    Result := CompareMem(PAnsiChar(RoundTripBytes), PAnsiChar(sBytes), Length(sBytes));
+  if not Result then sText := '';
+end;
+
+function TryGetCP936ShortString(const Value; Capacity: Integer;
+  out sBytes: RawByteString; out sText: string): Boolean;
+var
+  ByteCount: Integer;
+begin
+  sBytes := '';
+  sText := '';
+  Result := False;
+  if Capacity < 0 then Exit;
+
+  ByteCount := PByte(@Value)^;
+  if ByteCount > Capacity then Exit;
+
+  SetLength(sBytes, ByteCount);
+  if ByteCount > 0 then
+  begin
+    Move(PByte(NativeUInt(@Value) + SizeOf(Byte))^, sBytes[1], ByteCount);
+    SetCodePage(sBytes, 936, False);
+  end;
+  Result := TryDecodeCP936Bytes(sBytes, sText);
+end;
+
+function TrySetCP936ShortString(var Value; Capacity: Integer;
+  const sBytes: RawByteString): Boolean;
+var
+  UnicodeValue: string;
+begin
+  Result := False;
+  if (Capacity < 0) or (Length(sBytes) > Capacity) then Exit;
+  if not TryDecodeCP936Bytes(sBytes, UnicodeValue) then Exit;
+
+  PByte(@Value)^ := Length(sBytes);
+  if Capacity > 0 then
+    FillChar(PByte(NativeUInt(@Value) + SizeOf(Byte))^, Capacity, 0);
+  if Length(sBytes) > 0 then
+    Move(sBytes[1], PByte(NativeUInt(@Value) + SizeOf(Byte))^, Length(sBytes));
+  Result := True;
+end;
+
+function CheckChrNameBytes(const sChrName: RawByteString): Boolean;
 var
   I: Integer;
-  Chr: Char;
+  ChrValue, FirstChrValue: Integer;
   boIsTwoByte: Boolean;
-  FirstChr: Char;
+  UnicodeName: string;
 begin
   Result := True;
   boIsTwoByte := False;
-  FirstChr := #0;
+  FirstChrValue := 0;
   for I := 1 to Length(sChrName) do
   begin
-    Chr := (sChrName[I]);
+    ChrValue := Ord(sChrName[I]);
     if boIsTwoByte then
     begin
-      //if Chr < #$A1 then Result:=False; //如果小于就是非法字符
-//      if Chr < #$81 then Result:=False; //如果小于就是非法字符
-
-      if not ((FirstChr <= #$F7) and (Chr >= #$40) and (Chr <= #$FE)) then
-        if not ((FirstChr > #$F7) and (Chr >= #$40) and (Chr <= #$A0)) then Result := False;
+      if not ((FirstChrValue <= $F7) and (ChrValue >= $40) and
+        (ChrValue <= $FE) and (ChrValue <> $7F)) then
+        if not ((FirstChrValue > $F7) and (ChrValue >= $40) and
+          (ChrValue <= $A0) and (ChrValue <> $7F)) then
+          Result := False;
       boIsTwoByte := False;
     end
-    else
-    begin                                                                                           //0045BEC0
-      //if (Chr >= #$B0) and (Chr <= #$C8) then begin
-      if (Chr >= #$81) and (Chr <= #$FE) then
-      begin
-        boIsTwoByte := True;
-        FirstChr := Chr;
-      end
-      else
-      begin                                                                                         //0x0045BED2
-        if not ((Chr >= '0' {#30}) and (Chr <= '9' {#39})) and
-          not ((Chr >= 'a' {#61}) and (Chr <= 'z') {#7A}) and
-          not ((Chr >= 'A' {#41}) and (Chr <= 'Z' {#5A})) then
-          Result := False;
-      end;
-    end;
+    else if (ChrValue >= $81) and (ChrValue <= $FE) then
+    begin
+      boIsTwoByte := True;
+      FirstChrValue := ChrValue;
+    end
+    else if not ((ChrValue >= Ord('0')) and (ChrValue <= Ord('9'))) and
+      not ((ChrValue >= Ord('a')) and (ChrValue <= Ord('z'))) and
+      not ((ChrValue >= Ord('A')) and (ChrValue <= Ord('Z'))) then
+      Result := False;
+
     if not Result then Break;
   end;
 
-  if Result then
-  begin
-    Result := CheckCanCaseChar(sChrName);
-  end;
+  if Result then Result := not boIsTwoByte;
+  if Result then Result := TryDecodeCP936Bytes(sChrName, UnicodeName);
+  if Result then Result := CheckCanCaseChar(UnicodeName);
 end;
 
+function CheckChrName(sChrName: string): Boolean;
+var
+  NameBytes: RawByteString;
+begin
+  Result := TryEncodeCP936Text(sChrName, NameBytes);
+  if Result then Result := CheckChrNameBytes(NameBytes);
+end;
 function CheckSpecialChar(sChrName: WideString): Boolean;
 const
   FilterChars: WideString = ' /@?''"\.,:;`~!#$%^&*()-_+|[]{}';
@@ -1289,15 +1409,11 @@ end;
 
 procedure SendGameCenterMsg(wIdent: Word; sSendMsg: string);
 var
-  SendData: TCopyDataStruct;
   nParam: Integer;
 begin
   nParam := MakeLong(Word(tDBServer), wIdent);
-  SendData.cbData := Length(sSendMsg) + 1;
-  GetMem(SendData.lpData, SendData.cbData);
-  StrCopy(SendData.lpData, PChar(sSendMsg));
-  SendMessage(g_dwGameCenterHandle, WM_COPYDATA, nParam, Cardinal(@SendData));
-  FreeMem(SendData.lpData);
+  SendCopyDataTextMessage(NativeUInt(g_dwGameCenterHandle),
+    NativeUInt(nParam), sSendMsg);
 end;
 
 procedure InitRouteInfo;

@@ -8,7 +8,7 @@ uses
 type
   TServerClient = class{$IF DBSUSETHREAD = 1}(TServerClientThread){$ELSE}(TServerClientWinSocket){$IFEND}
     m_dwKeepAliveTick: LongWord;
-    m_sReceiveText: string;
+    m_sReceiveText: AnsiString;
     m_Module: Pointer;
     m_dwCheckServerTimeMin: LongWord;
     m_dwCheckServerTimeMax: LongWord;
@@ -17,35 +17,35 @@ type
   private
     m_DefMsg: TDefaultMessage;
 
-    procedure ProcessServerMsg(DefMsg: TDefaultMessage; sData: string);
+    procedure ProcessServerMsg(DefMsg: TDefaultMessage; sData: AnsiString);
 
-    procedure SendSocket(DefMsg: TDefaultMessage; sMsg: string = '');
-    procedure SaveMagicList(nMagicCount: Integer; sMsg: string);
-    procedure SaveStdItemList(nItemCount: Integer; sMsg: string);
+    procedure SendSocket(DefMsg: TDefaultMessage; sMsg: AnsiString = '');
+    procedure SaveMagicList(nMagicCount: Integer; sMsg: AnsiString);
+    procedure SaveStdItemList(nItemCount: Integer; sMsg: AnsiString);
 
 
-    procedure LoadHumanRcd(sMsg: string);
-    procedure SaveHumanRcd(nLen, nSaveHumanRecordSize: Integer; sMsg: string);
-    procedure HumanChangeName(nLen: Integer; sMsg: string);
-    procedure HumanChangeGold(nRecog: Integer; sMsg: string);
+    procedure LoadHumanRcd(sMsg: AnsiString);
+    procedure SaveHumanRcd(nLen, nSaveHumanRecordSize: Integer; sMsg: AnsiString);
+    procedure HumanChangeName(nLen: Integer; sMsg: AnsiString);
+    procedure HumanChangeGold(nRecog: Integer; sMsg: AnsiString);
 
-    procedure LoadHeroRcd(sMsg: string; boDeputyHero: Boolean);
-    procedure SaveHeroRcd(nLen, nSaveHeroRecordSize: Integer; sMsg: string);
-    procedure AssessHero(nLen: Integer; sMsg: string);
-    procedure HeroChangeName(nLen: Integer; sMsg: string);
+    procedure LoadHeroRcd(sMsg: AnsiString; boDeputyHero: Boolean);
+    procedure SaveHeroRcd(nLen, nSaveHeroRecordSize: Integer; sMsg: AnsiString);
+    procedure AssessHero(nLen: Integer; sMsg: AnsiString);
+    procedure HeroChangeName(nLen: Integer; sMsg: AnsiString);
 
-    procedure NewHeroRcd(sMsg: string; boDeputyHero: Boolean);
-    procedure DeleteHeroRcd(sMsg: string; boDeputyHero: Boolean);
+    procedure NewHeroRcd(sMsg: AnsiString; boDeputyHero: Boolean);
+    procedure DeleteHeroRcd(sMsg: AnsiString; boDeputyHero: Boolean);
 
-    procedure GetRankData(sMsg: string);
+    procedure GetRankData(sMsg: AnsiString);
     procedure M2CacheRankData(RefreshTick: LongWord);
-    procedure QueryHumanInfo(sMsg: string);
+    procedure QueryHumanInfo(sMsg: AnsiString);
 
-    procedure QueryDummyName(sMsg: string);
-    procedure QueryStorageHeroInfo(sMsg: string);                                                   //查询寄存英雄
+    procedure QueryDummyName(sMsg: AnsiString);
+    procedure QueryStorageHeroInfo(sMsg: AnsiString);                                                   //查询寄存英雄
 
-    procedure BuyPlayer(sMsg: string);
-    procedure SellPlayerDelegator(sMsg: string);
+    procedure BuyPlayer(sMsg: AnsiString);
+    procedure SellPlayerDelegator(sMsg: AnsiString);
   public
 {$IF DBSUSETHREAD = 1}
     constructor Create(ASocket: TServerClientWinSocket);
@@ -55,7 +55,7 @@ type
     constructor Create(Socket: TSocket; ServerWinSocket: TServerWinSocket);
 {$IFEND}
     destructor Destroy; override;
-    procedure ProcessServerPacket(Buffer: PChar; BufLen: Integer);
+    procedure ProcessServerPacket(Buffer: PAnsiChar; BufLen: Integer);
     procedure SendKeepAlivePacket();
   end;
 implementation
@@ -111,7 +111,7 @@ end;
 procedure TServerClient.ClientExecute;
 var
   nMsgLen: Integer;
-  RecvBuffer: array[0..DATA_BUFSIZE - 1] of Char;
+  RecvBuffer: array[0..DATA_BUFSIZE - 1] of AnsiChar;
   SocketStream: TWinSocketStream;
 begin
   while (not Terminated) and ClientSocket.Connected and (not Application.Terminated) do
@@ -152,14 +152,14 @@ begin
   m_dwKeepAliveTick := GetTickCount;
 end;
 
-procedure TServerClient.ProcessServerPacket(Buffer: PChar; BufLen: Integer);
+procedure TServerClient.ProcessServerPacket(Buffer: PAnsiChar; BufLen: Integer);
 var
   nLen: Integer;
-  Buff: PChar;
-  MsgBuff: PChar;
+  Buff: PAnsiChar;
+  MsgBuff: PAnsiChar;
   MsgHeader: pTDBMsgHeader;
   nCheckMsgLen: Integer;
-  sReceiveText: string;
+  sReceiveText: AnsiString;
 
 resourcestring
   sExceptionMsg1 = '[Exception] TServerClient::ExecGateBuffers -> pBuffer';
@@ -238,13 +238,13 @@ begin
   end;
 end;
 
-procedure TServerClient.SendSocket(DefMsg: TDefaultMessage; sMsg: string);
+procedure TServerClient.SendSocket(DefMsg: TDefaultMessage; sMsg: AnsiString);
 var
   nSendText, nPos: Integer;
   nLen, nLastError: Integer;
   MsgHeader: pTDBMsgHeader;
-  Buffer, SendBuffer: PChar;
-  TempBuffer: PChar;
+  Buffer, SendBuffer: PAnsiChar;
+  TempBuffer: PAnsiChar;
 
   dwSendTick: LongWord;
 begin
@@ -341,7 +341,7 @@ begin
   end;
 end;
 
-procedure TServerClient.ProcessServerMsg(DefMsg: TDefaultMessage; sData: string);
+procedure TServerClient.ProcessServerMsg(DefMsg: TDefaultMessage; sData: AnsiString);
 begin
   g_nWorkStatus := DefMsg.Ident;
   case DefMsg.Ident of
@@ -436,7 +436,7 @@ begin
   //g_nWorkStatus := 0;
 end;
 
-procedure TServerClient.SaveMagicList(nMagicCount: Integer; sMsg: string);
+procedure TServerClient.SaveMagicList(nMagicCount: Integer; sMsg: AnsiString);
 var
   sIdx: string;
   sData: string;
@@ -476,7 +476,7 @@ begin
   MainOutMessage(Format('技能数据库读取完成(%d)...', [g_MagicList.Count]));
 end;
 
-procedure TServerClient.SaveStdItemList(nItemCount: Integer; sMsg: string);
+procedure TServerClient.SaveStdItemList(nItemCount: Integer; sMsg: AnsiString);
 var
   sData: string;
   sName: string;
@@ -500,9 +500,9 @@ begin
   MainOutMessage(Format('物品数据库读取完成(%d)...', [g_StdItemList.Count]));
 end;
 
-procedure TServerClient.LoadHumanRcd(sMsg: string);
+procedure TServerClient.LoadHumanRcd(sMsg: AnsiString);
 var
-  sSendText: string;
+  sSendText: AnsiString;
   nHumanID: Integer;
   nErrorCode: Word;
   HumData: pTHumData;
@@ -546,7 +546,7 @@ begin
       if g_RoleDB.HumanDB.Get(LoadHuman.sAccount, LoadHuman.sHumanName, HumData^, nHumanID) then
       begin
         Inc(g_nLoadHumCount);
-        sSendText := sMsg + '/' + zLibEncodeBuffer(PChar(HumData), SizeOf(THumData));
+        sSendText := sMsg + '/' + zLibEncodeBuffer(PAnsiChar(HumData), SizeOf(THumData));
         m_DefMsg := MakeDefaultMsg(DBR_LOADHUMANRCD, Length(sSendText), 0, 0, 0);
         SendSocket(m_DefMsg, sSendText);
         Exit;
@@ -566,7 +566,7 @@ begin
   MainOutMessage('[读取人物数据失败] 帐号: ' + LoadHuman.sAccount + ' 名称: ' + LoadHuman.sHumanName + ' 失败代码: ' + IntToStr(nErrorCode));
 end;
 
-procedure TServerClient.QueryDummyName(sMsg: string);
+procedure TServerClient.QueryDummyName(sMsg: AnsiString);
 var
   LoadDummy: TDBLoadDummy;
 begin
@@ -581,10 +581,11 @@ begin
   SendSocket(m_DefMsg, sMsg);
 end;
 
-procedure TServerClient.QueryStorageHeroInfo(sMsg: string);                                         //查询英雄寄存信息
+procedure TServerClient.QueryStorageHeroInfo(sMsg: AnsiString);                                         //查询英雄寄存信息
 var
   LoadHero: TDBLoadHero;
-  sSendText, sTempName: string;
+  sSendText: AnsiString;
+  sTempName: string;
   nChrCount, {nHumanID,} nHeroID: Integer;
   StorageHeroInfo: TStorageHeroInfo;
 
@@ -643,12 +644,12 @@ begin
   end;
 end;
 
-procedure TServerClient.SaveHumanRcd(nLen, nSaveHumanRecordSize: Integer; sMsg: string);
+procedure TServerClient.SaveHumanRcd(nLen, nSaveHumanRecordSize: Integer; sMsg: AnsiString);
 var
   SaveHuman: PTDBSaveHuman;
   HumanID: Integer;
   nErrCode: Word;
-  S: string;
+  S: AnsiString;
 begin
   GetMem(SaveHuman, SizeOf(TDBSaveHuman));
   try
@@ -662,7 +663,7 @@ begin
       end
       else
       begin
-        zLibDecodeString(sMsg, PChar(SaveHuman), SizeOf(TDBSaveHuman));
+        zLibDecodeString(sMsg, PAnsiChar(SaveHuman), SizeOf(TDBSaveHuman));
 
         HumanID := g_RoleDB.HumanDB.GetID(SaveHuman.Data.sChrName);
         if HumanID <> NO_ID then
@@ -705,37 +706,33 @@ begin
 end;
 
 
-procedure TServerClient.HumanChangeName(nLen: Integer; sMsg: string);
+procedure TServerClient.HumanChangeName(nLen: Integer; sMsg: AnsiString);
 var
   DBRenameChr: TDBRenameChr;
-  sNewName, S: string;
-  I, nHumanID: Integer;
+  sNewName: string;
+  sNewNameBytes: RawByteString;
+  S: AnsiString;
+  nHumanID: Integer;
   nErrCode: Word;
 begin
   DecodeString(sMsg, @DBRenameChr, SizeOf(DBRenameChr));
-  sNewName := DBRenameChr.sNewName;
+  TryGetCP936ShortString(DBRenameChr.sNewName, ACTOR_NAME_LEN,
+    sNewNameBytes, sNewName);
 
-  if (Length(DBRenameChr.sOldName) = 0) or (Length(DBRenameChr.sNewName) = 0) then
+  if (Length(DBRenameChr.sOldName) = 0) or (Length(sNewNameBytes) = 0) then
   begin
     nErrCode := 1;
   end
   else
   begin
     nErrCode := 0;
-    if (Length(sNewName) < MIN_CHAR_NAME_LEN) or (Length(sNewName) > MAX_CHAR_NAME_LEN) then
+    if (Length(sNewNameBytes) < MIN_CHAR_NAME_LEN) or (Length(sNewNameBytes) > MAX_CHAR_NAME_LEN) then
       nErrCode := 2
     else if (not CheckDenyChrName(sNewName)) then
       nErrCode := 2
-    else if (not CheckChrName(sNewName)) then
+    else if (not CheckChrNameBytes(sNewNameBytes)) then
       nErrCode := 2
-    else
-    begin
-      for I := Length(sNewName) downto 1 do
-      begin
-        if (not (sNewName[I] in TextChars)) then
-          Delete(sNewName, I, 1);
-      end;
-    end;
+;
 
     if (nErrCode = 0) then
     begin
@@ -783,13 +780,14 @@ begin
     end;
   end;
 
-  DBRenameChr.sNewName := sNewName;
+  if Length(sNewNameBytes) > 0 then
+    TrySetCP936ShortString(DBRenameChr.sNewName, ACTOR_NAME_LEN, sNewNameBytes);
   S := EncodeBuffer(@DBRenameChr, SizeOf(DBRenameChr));
   m_DefMsg := MakeDefaultMsg(DBR_HUMANCHANGENAME, Length(S), 0, 0, nErrCode);
   SendSocket(m_DefMsg, S);
 end;
 
-procedure TServerClient.HumanChangeGold(nRecog: Integer; sMsg: string);
+procedure TServerClient.HumanChangeGold(nRecog: Integer; sMsg: AnsiString);
 var
   GoldInfo: TDBHumanChangeGold;
   ResultValue: LongWord;
@@ -807,7 +805,7 @@ begin
 end;
 
 
-procedure TServerClient.DeleteHeroRcd(sMsg: string; boDeputyHero: Boolean);
+procedure TServerClient.DeleteHeroRcd(sMsg: AnsiString; boDeputyHero: Boolean);
 var
   LoadHero: TDBLoadHero;
 begin
@@ -819,35 +817,41 @@ begin
   SendSocket(m_DefMsg, sMsg);
 end;
 
-procedure TServerClient.NewHeroRcd(sMsg: string; boDeputyHero: Boolean);
+procedure TServerClient.NewHeroRcd(sMsg: AnsiString; boDeputyHero: Boolean);
 var
   LoadHero: TDBLoadHero;
-  sHeroName, S: string;
+  sHeroName: string;
+  sHeroNameBytes: RawByteString;
+  NameBytesValid: Boolean;
+  S: AnsiString;
   nCode: Word;
-  I, nHumanID: Integer;
+  nHumanID: Integer;
 begin
   DecodeString(sMsg, @LoadHero, SizeOf(LoadHero));
-  sHeroName := Trim(LoadHero.sHeroName1);
-  if (Length(LoadHero.sAccount)  = 0) or (Length(LoadHero.sHumanName) = 0) or (Length(sHeroName) = 0) then
+  NameBytesValid := TryGetCP936ShortString(LoadHero.sHeroName1,
+    ACTOR_NAME_LEN, sHeroNameBytes, sHeroName);
+  if NameBytesValid then
+  begin
+    sHeroName := Trim(sHeroName);
+    NameBytesValid := TryEncodeCP936Text(sHeroName, sHeroNameBytes);
+  end;
+  if not NameBytesValid then
+    nCode := 2
+  else if (Length(LoadHero.sAccount) = 0) or
+    (Length(LoadHero.sHumanName) = 0) or (Length(sHeroNameBytes) = 0) then
   begin
     nCode := 1;
   end
   else
   begin
     nCode := 0;
-    if (Length(sHeroName) < MIN_CHAR_NAME_LEN) or (Length(sHeroName) > MAX_CHAR_NAME_LEN) then
+    if (Length(sHeroNameBytes) < MIN_CHAR_NAME_LEN) or (Length(sHeroNameBytes) > MAX_CHAR_NAME_LEN) then
       nCode := 2
     else if not CheckDenyChrName(sHeroName) then
       nCode := 2
-    else if not CheckChrName(sHeroName) then
+    else if not CheckChrNameBytes(sHeroNameBytes) then
       nCode := 2
-    else
-    begin
-      for I := Length(sHeroName) downto 1 do
-      begin
-        if (not (sHeroName[I] in TextChars)) then Delete(sHeroName, I, 1);
-      end;
-    end;
+;
 
     if (nCode = 0) then
     begin
@@ -887,15 +891,16 @@ begin
     end;
   end;
 
-  LoadHero.sHeroName1 := sHeroName;
+  if NameBytesValid then
+    TrySetCP936ShortString(LoadHero.sHeroName1, ACTOR_NAME_LEN, sHeroNameBytes);
   S := EncodeBuffer(@LoadHero, SizeOf(LoadHero));
   m_DefMsg := MakeDefaultMsg(DBR_NEWHERORCD, Length(S), 0, 0, nCode);
   SendSocket(m_DefMsg, S);
 end;
 
-procedure TServerClient.LoadHeroRcd(sMsg: string; boDeputyHero: Boolean);
+procedure TServerClient.LoadHeroRcd(sMsg: AnsiString; boDeputyHero: Boolean);
 var
-  sSendText: string;
+  sSendText: AnsiString;
   HeroID: Integer;
   DefMsg: TDefaultMessage;
   LoadHero: TDBLoadHero;
@@ -909,7 +914,7 @@ begin
     begin
       Inc(g_nLoadHeroCount);
 
-      sSendText := sMsg + '/' + zLibEncodeBuffer(@HeroData, SizeOf(HeroData));
+      sSendText := sMsg + '/' + zLibEncodeBuffer(PAnsiChar(@HeroData), SizeOf(HeroData));
       DefMsg := MakeDefaultMsg(DBR_LOADHERORCD, Length(sSendText), 0, 0, 0);
       SendSocket(DefMsg, sSendText);
     end
@@ -928,12 +933,12 @@ begin
   end;
 end;
 
-procedure TServerClient.SaveHeroRcd(nLen, nSaveHeroRecordSize: Integer; sMsg: string);
+procedure TServerClient.SaveHeroRcd(nLen, nSaveHeroRecordSize: Integer; sMsg: AnsiString);
 var
   SaveHero: TDBsaveHero;
   HeroID: Integer;
   nErrCode: Word;
-  S: string;
+  S: AnsiString;
 begin
   FillChar(SaveHero, SizeOf(SaveHero), #0);
   if Length(sMsg) = nLen then
@@ -945,7 +950,7 @@ begin
     end
     else
     begin
-      zLibDecodeString(sMsg, @SaveHero, SizeOf(SaveHero));
+      zLibDecodeString(sMsg, PAnsiChar(@SaveHero), SizeOf(SaveHero));
 
       HeroID := g_RoleDB.HeroDB.GetID(SaveHero.Data.sChrName);
       if HeroID <> NO_ID then
@@ -983,11 +988,11 @@ begin
   SendSocket(m_DefMsg);
 end;
 
-procedure TServerClient.AssessHero(nLen: Integer; sMsg: string);
+procedure TServerClient.AssessHero(nLen: Integer; sMsg: AnsiString);
 var
   HeroID, nErrCode: Integer;
   LoadHero: TDBLoadHero;
-  S: string;
+  S: AnsiString;
 begin
   DecodeString(sMsg, @LoadHero, SizeOf(LoadHero));
   HeroID := g_RoleDB.HeroDB.GetID(LoadHero.sHeroName1);
@@ -1012,37 +1017,33 @@ begin
   SendSocket(m_DefMsg, S);
 end;
 
-procedure TServerClient.HeroChangeName(nLen: Integer; sMsg: string);
+procedure TServerClient.HeroChangeName(nLen: Integer; sMsg: AnsiString);
 var
   DBRenameChr: TDBRenameChr;
-  sNewName, S: string;
-  I, nHeroID: Integer;
+  sNewName: string;
+  sNewNameBytes: RawByteString;
+  S: AnsiString;
+  nHeroID: Integer;
   nErrCode: Word;
 begin
   DecodeString(sMsg, @DBRenameChr, SizeOf(DBRenameChr));
-  sNewName := DBRenameChr.sNewName;
+  TryGetCP936ShortString(DBRenameChr.sNewName, ACTOR_NAME_LEN,
+    sNewNameBytes, sNewName);
 
-  if (Length(DBRenameChr.sOldName) = 0) or (Length(DBRenameChr.sNewName) = 0) then
+  if (Length(DBRenameChr.sOldName) = 0) or (Length(sNewNameBytes) = 0) then
   begin
     nErrCode := 1;
   end
   else
   begin
     nErrCode := 0;
-    if (Length(sNewName) < MIN_CHAR_NAME_LEN) or (Length(sNewName) > MAX_CHAR_NAME_LEN) then
+    if (Length(sNewNameBytes) < MIN_CHAR_NAME_LEN) or (Length(sNewNameBytes) > MAX_CHAR_NAME_LEN) then
       nErrCode := 2
     else if (not CheckDenyChrName(sNewName)) then
       nErrCode := 2
-    else if (not CheckChrName(sNewName)) then
+    else if (not CheckChrNameBytes(sNewNameBytes)) then
       nErrCode := 2
-    else
-    begin
-      for I := Length(sNewName) downto 1 do
-      begin
-        if (not (sNewName[I] in TextChars)) then
-          Delete(sNewName, I, 1);
-      end;
-    end;
+;
 
     if (nErrCode = 0) then
     begin
@@ -1090,7 +1091,8 @@ begin
     end;
   end;
 
-  DBRenameChr.sNewName := sNewName;
+  if Length(sNewNameBytes) > 0 then
+    TrySetCP936ShortString(DBRenameChr.sNewName, ACTOR_NAME_LEN, sNewNameBytes);
   S := EncodeBuffer(@DBRenameChr, SizeOf(DBRenameChr));
   m_DefMsg := MakeDefaultMsg(DBR_HEROCHANGENAME, Length(S), 0, 0, nErrCode);
   SendSocket(m_DefMsg, S);
@@ -1101,7 +1103,7 @@ var
   I, II: Integer;
   RankData: PTRoleRankData;
   RankingList: TRoleRankList;
-  sSendText: string;
+  sSendText: AnsiString;
   DefMsg: TDefaultMessage;
   UserLevelRanking: TUserLevelRanking;
 begin
@@ -1140,11 +1142,11 @@ begin
   end;
 end;
 
-procedure TServerClient.GetRankData(sMsg: string);
+procedure TServerClient.GetRankData(sMsg: AnsiString);
 var
   GetRank: TDBGetRankData;
   I, nIndex, nCount, nC: Integer;
-  sSendText: string;
+  sSendText: AnsiString;
   //S: string;
   nCheckCode: Integer;
   DefMsg: TDefaultMessage;
@@ -1309,19 +1311,28 @@ begin
   end;
 end;
 
-procedure TServerClient.QueryHumanInfo(sMsg: string);
+procedure TServerClient.QueryHumanInfo(sMsg: AnsiString);
 var
   QueryInfo: TDBQueryHumanInfo;
   sHumNameList: AnsiString;
-  sHumName, sSendText: string;
+  sHumName: string;
+  sSendText: AnsiString;
   I, Count: Integer;
+  HumanListLength: Integer;
   SL: TStringList;
   MemberInfos: PDBGuildMemberInfo;
   InBuf: array[0..10240] of AnsiChar;
   Sex, Job, Level, LastLogin: Integer;
 begin
   DecodeString(sMsg, @QueryInfo, SizeOf(QueryInfo));
-  sHumNameList := StrPas(@QueryInfo.HumanList[0]);
+  HumanListLength := 0;
+  while HumanListLength < Length(QueryInfo.HumanList) do
+  begin
+    if QueryInfo.HumanList[HumanListLength] = #0 then
+      Break;
+    Inc(HumanListLength);
+  end;
+  SetString(sHumNameList, PAnsiChar(@QueryInfo.HumanList[0]), HumanListLength);
 
   sSendText := '';
   SL := TStringList.Create;
@@ -1361,7 +1372,7 @@ begin
   end;
 end;
 
-procedure TServerClient.BuyPlayer(sMsg: string);
+procedure TServerClient.BuyPlayer(sMsg: AnsiString);
 var
   //sSendText: string;
   DBBuyPlayerInfo: TDBBuyPlayerInfo;
@@ -1418,7 +1429,7 @@ begin
   end;
 end;
 
-procedure TServerClient.SellPlayerDelegator(sMsg: string);
+procedure TServerClient.SellPlayerDelegator(sMsg: AnsiString);
 var
   sOtherChrName: string;
   DBSellPlayerInfo: TDBSellPlayerInfo;
