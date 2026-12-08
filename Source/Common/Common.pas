@@ -195,6 +195,150 @@ type
   end;
   pTM2ServerConfig = ^TM2ServerConfig;
 
+const
+  COPYDATA_ANSI_MAX_BYTES = 1024 * 1024;
+
+function SendCopyDataAnsiMessage(TargetHandle, WParamValue: NativeUInt;
+  const Payload: RawByteString; DataValue: NativeUInt = 0): NativeInt;
+function TryEncodeCopyDataAnsiText(const Payload: string;
+  out AnsiPayload: AnsiString): Boolean;
+function SendCopyDataTextMessage(TargetHandle, WParamValue: NativeUInt;
+  const Payload: string; DataValue: NativeUInt = 0): NativeInt;
+function TryReadCopyDataAnsiMessage(CopyData: Pointer;
+  out Payload: AnsiString): Boolean;
+
 implementation
+
+uses Windows, Messages;
+
+function SendCopyDataAnsiMessage(TargetHandle, WParamValue: NativeUInt;
+  const Payload: RawByteString; DataValue: NativeUInt): NativeInt;
+var
+  CopyData: TCopyDataStruct;
+  SendBuffer: AnsiString;
+  PayloadLength: Integer;
+  I: Integer;
+begin
+  Result := 0;
+  PayloadLength := Length(Payload);
+  if (TargetHandle = 0) or (PayloadLength >= COPYDATA_ANSI_MAX_BYTES) then
+    Exit;
+
+  for I := 1 to PayloadLength do
+    if Payload[I] = #0 then
+      Exit;
+
+  SetLength(SendBuffer, PayloadLength + 1);
+  if PayloadLength > 0 then
+    Move(Payload[1], SendBuffer[1], PayloadLength);
+  SendBuffer[PayloadLength + 1] := #0;
+
+  CopyData.dwData := DataValue;
+  CopyData.cbData := Length(SendBuffer);
+  CopyData.lpData := PAnsiChar(SendBuffer);
+  Result := SendMessage(HWND(TargetHandle), WM_COPYDATA, WPARAM(WParamValue),
+    LPARAM(@CopyData));
+end;
+
+function TryEncodeCopyDataAnsiText(const Payload: string;
+  out AnsiPayload: AnsiString): Boolean;
+var
+  CodePage: Word;
+  ByteCount: Integer;
+  DefaultChar: AnsiChar;
+  UsedDefaultChar: BOOL;
+  EncodedBytes: RawByteString;
+begin
+  AnsiPayload := '';
+  EncodedBytes := '';
+  Result := False;
+  if Length(Payload) >= COPYDATA_ANSI_MAX_BYTES then
+    Exit;
+
+  CodePage := GetACP;
+  if Payload = '' then
+  begin
+    SetCodePage(EncodedBytes, CodePage, False);
+    AnsiPayload := AnsiString(EncodedBytes);
+    Result := True;
+    Exit;
+  end;
+
+  DefaultChar := '?';
+  UsedDefaultChar := False;
+  if CodePage = CP_UTF8 then
+    ByteCount := WideCharToMultiByte(CodePage, 0, PWideChar(Payload),
+      Length(Payload), nil, 0, nil, nil)
+  else
+    ByteCount := WideCharToMultiByte(CodePage, WC_NO_BEST_FIT_CHARS,
+      PWideChar(Payload), Length(Payload), nil, 0, @DefaultChar,
+      @UsedDefaultChar);
+  if (ByteCount <= 0) or UsedDefaultChar then
+    Exit;
+
+  SetLength(EncodedBytes, ByteCount);
+  UsedDefaultChar := False;
+  if CodePage = CP_UTF8 then
+    ByteCount := WideCharToMultiByte(CodePage, 0, PWideChar(Payload),
+      Length(Payload), PAnsiChar(EncodedBytes), Length(EncodedBytes), nil, nil)
+  else
+    ByteCount := WideCharToMultiByte(CodePage, WC_NO_BEST_FIT_CHARS,
+      PWideChar(Payload), Length(Payload), PAnsiChar(EncodedBytes),
+      Length(EncodedBytes), @DefaultChar, @UsedDefaultChar);
+  if (ByteCount <> Length(EncodedBytes)) or UsedDefaultChar then
+    Exit;
+
+  SetCodePage(EncodedBytes, CodePage, False);
+  if UnicodeString(EncodedBytes) <> Payload then
+    Exit;
+  AnsiPayload := AnsiString(EncodedBytes);
+  Result := True;
+end;
+
+function SendCopyDataTextMessage(TargetHandle, WParamValue: NativeUInt;
+  const Payload: string; DataValue: NativeUInt): NativeInt;
+var
+  AnsiPayload: AnsiString;
+begin
+  Result := 0;
+  if not TryEncodeCopyDataAnsiText(Payload, AnsiPayload) then
+    Exit;
+  Result := SendCopyDataAnsiMessage(TargetHandle, WParamValue,
+    RawByteString(AnsiPayload), DataValue);
+end;
+
+function TryReadCopyDataAnsiMessage(CopyData: Pointer;
+  out Payload: AnsiString): Boolean;
+var
+  Data: PCopyDataStruct;
+  Buffer: RawByteString;
+  ByteCount: Integer;
+  I: Integer;
+begin
+  Payload := '';
+  Result := False;
+  if CopyData = nil then
+    Exit;
+
+  Data := PCopyDataStruct(CopyData);
+  if (Data^.lpData = nil) or (Data^.cbData = 0) or
+    (Data^.cbData > COPYDATA_ANSI_MAX_BYTES) then
+    Exit;
+
+  ByteCount := Data^.cbData;
+  SetLength(Buffer, ByteCount);
+  Move(Data^.lpData^, Buffer[1], ByteCount);
+  if Buffer[ByteCount] <> #0 then
+    Exit;
+
+  SetLength(Buffer, ByteCount - 1);
+  for I := 1 to Length(Buffer) do
+    if Buffer[I] = #0 then
+      Exit;
+
+  SetCodePage(Buffer, GetACP, False);
+  Payload := AnsiString(Buffer);
+  Result := True;
+end;
 
 end.

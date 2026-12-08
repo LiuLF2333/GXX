@@ -125,6 +125,8 @@ type
   UnicodeString = WideString;
   UnicodeChar = WideChar;
 
+{$ELSE}
+  UnicodeChar = WideChar;
 {$ENDIF}
 
   TStreamPos = {$IFDEF Version6Plus}Int64{$ELSE}Longint{$ENDIF};
@@ -387,10 +389,10 @@ procedure ZDecompress2(const inBuffer: Pointer; inSize: Integer;
 *****************************************************************************}
 
 function ZCompressStr(const s: AnsiString;
-  level: TZCompressionLevel = zcDefault): AnsiString; overload;
+  level: TZCompressionLevel = zcDefault): RawByteString; overload;
 
 // **: Add overload to take old enum type
-function ZCompressStr(const s: string; level: TCompressionLevel): AnsiString; overload;
+function ZCompressStr(const s: string; level: TCompressionLevel): RawByteString; overload;
 
 procedure ZCompressString(var result: RawByteString; const s: AnsiString;
   level: TZCompressionLevel = zcDefault); overload;
@@ -411,11 +413,11 @@ procedure ZCompressString(var result: RawByteString; const s: UnicodeString;
 *****************************************************************************}
 
 function ZCompressStrEx(const s: AnsiString;
-  level: TZCompressionLevel = zcDefault): AnsiString; overload;
+  level: TZCompressionLevel = zcDefault): RawByteString; overload;
 
 // **: Add overload to take old enum type
 function ZCompressStrEx(const s: AnsiString;
-  level: TCompressionLevel = clNone): AnsiString; overload;
+  level: TCompressionLevel = clNone): RawByteString; overload;
 
 procedure ZCompressStringEx(var result: RawByteString; const s: AnsiString;
   level: TZCompressionLevel = zcDefault); overload;
@@ -438,7 +440,7 @@ procedure ZCompressStringEx(var result: RawByteString; const s: UnicodeString;
 *****************************************************************************}
 
 function ZCompressStr2(const s: AnsiString; level: TZCompressionLevel;
-  windowBits, memLevel: Integer; strategy: TZStrategy): AnsiString;
+  windowBits, memLevel: Integer; strategy: TZStrategy): RawByteString;
 
 procedure ZCompressString2(var result: RawByteString; const s: AnsiString;
   level: TZCompressionLevel; windowBits, memLevel: Integer;
@@ -458,7 +460,7 @@ procedure ZCompressString2(var result: RawByteString; const s: UnicodeString;
 *    compressed data string                                                  *
 *****************************************************************************}
 
-function ZCompressStrWeb(const s: AnsiString): AnsiString;
+function ZCompressStrWeb(const s: AnsiString): RawByteString;
 
 procedure ZCompressStringWeb(var result: RawByteString; const s: AnsiString);
 overload;
@@ -588,11 +590,11 @@ procedure DecompressBufZ(const InBuf: Pointer; InBytes: Integer;
 
 function zlibAllocMem(AppData: Pointer; Items, Size: Integer): Pointer;
 procedure zlibFreeMem(AppData, Block: Pointer);
-function deflateInit_(var strm: TZStreamRec; level: Integer; version: PChar;
+function deflateInit_(var strm: TZStreamRec; level: Integer; version: PAnsiChar;
   recsize: Integer): Integer;
 function deflate(var strm: TZStreamRec; flush: Integer): Integer;
 function deflateEnd(var strm: TZStreamRec): Integer;
-function inflateInit_(var strm: TZStreamRec; version: PChar;
+function inflateInit_(var strm: TZStreamRec; version: PAnsiChar;
   recsize: Integer): Integer;
 function inflate(var strm: TZStreamRec; flush: Integer): Integer;
 function inflateEnd(var strm: TZStreamRec): Integer;
@@ -1009,12 +1011,12 @@ end;
 {** string routines *********************************************************}
 
 function ZCompressStr(const s: AnsiString;
-  level: TZCompressionLevel): AnsiString;
+  level: TZCompressionLevel): RawByteString;
 begin
   ZCompressString(result, s, level);
 end;
 
-function ZCompressStr(const s: string; level: TCompressionLevel): AnsiString;
+function ZCompressStr(const s: string; level: TCompressionLevel): RawByteString;
 begin
   Result := ZCompressStr(s, TZCompressionLevel(Integer(level)));
 end;
@@ -1050,13 +1052,13 @@ begin
 end;
 
 function ZCompressStrEx(const s: AnsiString;
-  level: TZCompressionLevel): AnsiString;
+  level: TZCompressionLevel): RawByteString;
 begin
   ZCompressStringEx(result, s, level);
 end;
 
 function ZCompressStrEx(const s: AnsiString;
-  level: TCompressionLevel = clNone): AnsiString;
+  level: TCompressionLevel = clNone): RawByteString;
 begin
   Result := ZCompressStrEx(s, TZCompressionLevel(Integer(level)));
 end;
@@ -1100,7 +1102,7 @@ begin
 end;
 
 function ZCompressStr2(const s: AnsiString; level: TZCompressionLevel;
-  windowBits, memLevel: Integer; strategy: TZStrategy): AnsiString;
+  windowBits, memLevel: Integer; strategy: TZStrategy): RawByteString;
 begin
   ZCompressString2(result, s, level, windowBits, memLevel, strategy);
 end;
@@ -1139,7 +1141,7 @@ begin
   FreeMem(buffer);
 end;
 
-function ZCompressStrWeb(const s: AnsiString): AnsiString;
+function ZCompressStrWeb(const s: AnsiString): RawByteString;
 begin
   ZCompressStringWeb(result, s);
 end;

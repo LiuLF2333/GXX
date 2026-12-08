@@ -65,6 +65,8 @@ function EncodeBuffer(Src: PAnsiChar; SrcLen: Integer; Dest: PAnsiChar; DestLen:
 function DecodeString(const S: AnsiString): AnsiString; overload;
 
 function DecodeString(const S: AnsiString; Dest: PAnsiChar; DestLen: Integer): Integer; overload;
+function IsValidEncodedData(const S: AnsiString): Boolean;
+function IsValidAccountInfo(const Value: TAccountInfo): Boolean;
 
 function DecodeBuffer(Src: PAnsiChar; SrcLen: Integer): AnsiString; overload;
 
@@ -640,6 +642,72 @@ end;
 function EncodeMessage(Msg: TDefaultMessage; Dest: PAnsiChar; DestLen: Integer): Integer;
 begin
   Result := Encode6BitBuf(@Msg, Dest, SizeOf(Msg), DestLen);
+end;
+
+function IsValidEncodedData(const S: AnsiString): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to Length(S) do
+    if (Byte(S[I]) < $3C) or (Byte(S[I]) > $7B) then
+      Exit;
+  Result := True;
+end;
+
+function IsValidAccountInfo(const Value: TAccountInfo): Boolean;
+  function HasNoNul(const S: ShortString): Boolean;
+  var
+    I: Integer;
+  begin
+    Result := True;
+    for I := 1 to Length(S) do
+      if S[I] = #0 then
+      begin
+        Result := False;
+        Exit;
+      end;
+  end;
+begin
+  Result := False;
+  if (Length(Value.AccountName) = 0) or
+    (Length(Value.AccountName) > 14) or
+    (Length(Value.Password) > 10) or
+    (Length(Value.UserName) > 20) or
+    (Length(Value.IDCard) > 18) or
+    (Length(Value.BirthDay) > 10) or
+    (Length(Value.Questions1) > 20) or
+    (Length(Value.Answers1) > 12) or
+    (Length(Value.Questions2) > 20) or
+    (Length(Value.Answers2) > 12) or
+    (Length(Value.Phone) > 14) or
+    (Length(Value.MobilePhone) > 13) or
+    (Length(Value.Mail) > 40) or
+    (Length(Value.L2Password) > 20) or
+    (Length(Value.LoginMac) > 32) or
+    (Length(Value.Memo) > 20) or
+    (Length(Value.UID) > 70) or
+    (Length(Value.CID) > 30) then
+    Exit;
+  if PByte(@Value.IsDisable)^ > 1 then
+    Exit;
+  Result := HasNoNul(Value.AccountName) and
+    HasNoNul(Value.Password) and
+    HasNoNul(Value.UserName) and
+    HasNoNul(Value.IDCard) and
+    HasNoNul(Value.BirthDay) and
+    HasNoNul(Value.Questions1) and
+    HasNoNul(Value.Answers1) and
+    HasNoNul(Value.Questions2) and
+    HasNoNul(Value.Answers2) and
+    HasNoNul(Value.Phone) and
+    HasNoNul(Value.MobilePhone) and
+    HasNoNul(Value.Mail) and
+    HasNoNul(Value.L2Password) and
+    HasNoNul(Value.LoginMac) and
+    HasNoNul(Value.Memo) and
+    HasNoNul(Value.UID) and
+    HasNoNul(Value.CID);
 end;
 
 function DecodeMessage(const S: AnsiString): TDefaultMessage;

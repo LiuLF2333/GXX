@@ -1,6 +1,8 @@
 # Delphi compiler outputs
 *.dcu
 *.obj
+/Build/
+/Release/
 
 # Delphi IDE user-specific state
 *.local
